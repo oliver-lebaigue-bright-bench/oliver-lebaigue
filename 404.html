@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>404 — Page not found · Oliver Lebaigue</title>
+        <meta name="description" content="This page could not be found.">
+        <meta name="robots" content="noindex">
+        <meta name="theme-color" content="#08090a">
+        <link rel="icon" href="/favicon/favicon.ico">
+        <link rel="stylesheet" href="/style.css">
+        <style>
+            .error-page {
+                display: grid;
+                place-items: center;
+                min-height: 100svh;
+                padding: var(--gutter);
+            }
+
+            .error-shell {
+                position: relative;
+                width: min(100%, 52rem);
+                padding: clamp(2rem, 6vw, 4rem);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                background: linear-gradient(180deg, rgba(243, 241, 232, 0.04), rgba(243, 241, 232, 0.01));
+                overflow: hidden;
+            }
+
+            .error-shell::before {
+                content: "404";
+                position: absolute;
+                top: 50%;
+                right: -0.05em;
+                transform: translateY(-50%);
+                color: rgba(201, 255, 74, 0.06);
+                font-family: var(--display);
+                font-size: clamp(10rem, 30vw, 24rem);
+                line-height: 1;
+                pointer-events: none;
+            }
+
+            .error-shell > * {
+                position: relative;
+                z-index: 1;
+            }
+
+            .error-title {
+                margin-top: 0.4rem;
+                font-family: var(--display);
+                font-size: clamp(2.2rem, 8vw, 5rem);
+                font-weight: 400;
+                letter-spacing: 0.01em;
+                line-height: 0.95;
+                text-transform: uppercase;
+            }
+
+            .error-lede {
+                max-width: 34rem;
+                margin-top: 1.1rem;
+                color: var(--muted);
+            }
+
+            .error-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                margin-top: 1.8rem;
+            }
+        </style>
+    </head>
+
+    <body class="error-page">
+        <main class="error-shell">
+            <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Error 404</p>
+            <h1 class="error-title">Page not found.</h1>
+            <p class="error-lede">
+                This page has moved, been renamed, or never existed. The good stuff is still one click away.
+            </p>
+            <div class="error-actions">
+                <a class="button button-primary" href="/">Back to the site</a>
+                <a class="button button-ghost" href="/#work">See the work</a>
+                <a class="button button-ghost" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+        </main>
+    </body>
+</html>

@@ -1004,6 +1004,295 @@ a.project-link:hover {
     text-transform: uppercase;
 }
 
+/* Live GitHub showcase */
+
+.gh-showcase {
+    margin-top: 1.25rem;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(243, 241, 232, 0.035), rgba(243, 241, 232, 0.008));
+}
+
+.gh-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.8rem 1.5rem;
+}
+
+.gh-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--lime);
+    font-family: var(--display);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.gh-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 0 0 rgba(201, 255, 74, 0.5);
+    animation: ghPulse 2.6s ease-out infinite;
+}
+
+@keyframes ghPulse {
+    70% {
+        box-shadow: 0 0 0 7px rgba(201, 255, 74, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(201, 255, 74, 0);
+    }
+}
+
+.gh-title {
+    margin-top: 0.3rem;
+    font-family: var(--display);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.gh-contributions {
+    margin: 1.1rem 0 1.75rem;
+    padding: 0 0 1.5rem;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.gh-contrib-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.gh-contrib-total {
+    color: var(--paper);
+    font-family: var(--display);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.gh-contrib-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--muted);
+    font-family: var(--display);
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.gh-legend-swatch {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 2px;
+}
+
+.gh-heatmap {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.gh-swipe-hint {
+    display: none;
+}
+
+.gh-cell,
+.gh-legend-swatch {
+    background: rgba(243, 241, 232, 0.07);
+}
+
+.gh-cell[data-level="0"],
+.gh-legend-swatch[data-level="0"] {
+    fill: rgba(243, 241, 232, 0.07);
+    background: rgba(243, 241, 232, 0.07);
+}
+
+.gh-cell[data-level="1"],
+.gh-legend-swatch[data-level="1"] {
+    fill: #52692c;
+    background: #52692c;
+}
+
+.gh-cell[data-level="2"],
+.gh-legend-swatch[data-level="2"] {
+    fill: #7fa53a;
+    background: #7fa53a;
+}
+
+.gh-cell[data-level="3"],
+.gh-legend-swatch[data-level="3"] {
+    fill: #a3d347;
+    background: #a3d347;
+}
+
+.gh-cell[data-level="4"],
+.gh-legend-swatch[data-level="4"] {
+    fill: var(--lime);
+    background: var(--lime);
+}
+
+.gh-month-label {
+    fill: var(--muted);
+    font-family: var(--display);
+    font-size: 8px;
+    letter-spacing: 0.04em;
+}
+
+.gh-contributions .gh-status {
+    margin-top: 0.75rem;
+}
+
+.gh-recent-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+}
+
+.gh-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+}
+
+.gh-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-height: 9.5rem;
+    padding: 1rem;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    background: rgba(243, 241, 232, 0.02);
+    text-decoration: none;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.gh-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(201, 255, 74, 0.4);
+    background: rgba(201, 255, 74, 0.04);
+}
+
+.gh-card h3 {
+    font-family: var(--display);
+    font-size: 0.92rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.gh-desc {
+    flex: 1;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+.gh-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.9rem;
+    color: var(--muted);
+    font-family: var(--display);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.gh-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.gh-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--lang, var(--lime));
+}
+
+.gh-status {
+    margin-top: 0.9rem;
+    color: var(--muted);
+    font-family: var(--display);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.gh-status .project-link {
+    font-size: 0.64rem;
+}
+
+.gh-empty {
+    grid-column: 1 / -1;
+    padding: 1.25rem;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.gh-empty a {
+    color: var(--paper);
+}
+
+.gh-skel {
+    border-radius: 4px;
+    background: linear-gradient(90deg, rgba(243, 241, 232, 0.06), rgba(243, 241, 232, 0.14), rgba(243, 241, 232, 0.06));
+    background-size: 200% 100%;
+    animation: ghShimmer 1.4s linear infinite;
+}
+
+.gh-skel-title {
+    width: 62%;
+    height: 0.8rem;
+}
+
+.gh-skel-line {
+    width: 100%;
+    height: 0.55rem;
+}
+
+.gh-skel-line-short {
+    width: 74%;
+    height: 0.55rem;
+}
+
+.gh-skel-foot {
+    width: 46%;
+    height: 0.55rem;
+    margin-top: auto;
+}
+
+@keyframes ghShimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
 /* ---------------------------------------------------------
    Beyond the code
    --------------------------------------------------------- */
@@ -1286,6 +1575,10 @@ a.project-link:hover {
     .beyond-grid {
         grid-template-columns: 1fr;
     }
+
+    .gh-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 720px) {
@@ -1315,6 +1608,10 @@ a.project-link:hover {
         grid-column: auto;
     }
 
+    .gh-grid {
+        grid-template-columns: 1fr;
+    }
+
     .site-footer {
         grid-template-columns: 1fr;
     }
@@ -1328,6 +1625,30 @@ a.project-link:hover {
     .header-cta {
         padding: 0.5rem 0.8rem;
         font-size: 0.68rem;
+    }
+
+    .gh-heatmap-scroll {
+        overflow-x: auto;
+        margin-right: -0.5rem;
+        padding: 0 0.5rem 0.5rem 0;
+        overscroll-behavior-inline: contain;
+        scrollbar-color: rgba(243, 241, 232, 0.25) transparent;
+        scrollbar-width: thin;
+    }
+
+    .gh-heatmap {
+        width: 670px;
+        max-width: none;
+    }
+
+    .gh-swipe-hint {
+        display: block;
+        margin-top: 0.4rem;
+        color: var(--muted);
+        font-family: var(--display);
+        font-size: 0.58rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
     }
 
     .hero-title {
@@ -1399,11 +1720,15 @@ a.project-link:hover {
         opacity: 1;
         transform: none;
         animation: none;
-    }    .section-head h2::after {
+    }
+
+    .section-head h2::after {
         transform: scaleX(1);
     }
 
-    .ticker-track {
+    .ticker-track,
+    .gh-pulse,
+    .gh-skel {
         animation: none;
     }
 }

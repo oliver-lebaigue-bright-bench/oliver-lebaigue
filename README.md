@@ -4,9 +4,23 @@ Personal website for Oliver Lebaigue — systems programmer and designer from Na
 
 Live at [oliver.glyphix.site](https://oliver.glyphix.site).
 
+## What's inside
+
+- Editorial portfolio with About, Selected Work, Beyond the code, and Contact.
+- Live GitHub showcase that pulls recent public repositories from the GitHub API.
+- One-page CV at `cv.html`, plus a generated PDF at `assets/oliver-lebaigue-cv.pdf`.
+- Installable PWA with a service worker, offline fallback, and a custom 404 page.
+- Scroll reveals, pointer interactions, and motion that respects `prefers-reduced-motion`.
+
 ## Built with
 
 Plain HTML, CSS, and JavaScript. No build step, no dependencies.
+
+Serve the folder over HTTP so the service worker can register:
+
+```sh
+python3 -m http.server 8137 --bind 127.0.0.1
+```
 
 ## Credits
 

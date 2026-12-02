@@ -1,7 +1,10 @@
 {
+    "id": "/",
     "name": "Oliver Lebaigue",
     "short_name": "Oliver L.",
     "description": "Personal site of Oliver Lebaigue — systems programmer and designer from Narberth, Wales.",
+    "lang": "en-GB",
+    "dir": "ltr",
     "start_url": "/",
     "scope": "/",
     "icons": [
@@ -16,7 +19,48 @@
             "type": "image/png"
         }
     ],
+    "shortcuts": [
+        {
+            "name": "Selected work",
+            "short_name": "Work",
+            "url": "/#work",
+            "icons": [
+                {
+                    "src": "/favicon/android-chrome-192x192.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        },
+        {
+            "name": "CV",
+            "short_name": "CV",
+            "url": "/cv.html",
+            "icons": [
+                {
+                    "src": "/favicon/android-chrome-192x192.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        },
+        {
+            "name": "Contact",
+            "short_name": "Contact",
+            "url": "/#contact",
+            "icons": [
+                {
+                    "src": "/favicon/android-chrome-192x192.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        }
+    ],
+    "categories": ["portfolio", "developer", "design"],
     "theme_color": "#08090a",
     "background_color": "#08090a",
-    "display": "standalone"
+    "display": "standalone",
+    "display_override": ["standalone", "minimal-ui"],
+    "prefer_related_applications": false
 }

@@ -135,9 +135,350 @@ if (header) {
     updateHeader();
 }
 
+// Load a live snapshot of recent GitHub repositories.
+const ghGrid = document.querySelector("[data-gh-grid]");
+const ghStatus = document.querySelector("[data-gh-status]");
+
+if (ghGrid) {
+    const GH_USER = "oliver-lebaigue-bright-bench";
+    const GH_CACHE_KEY = "oliver-gh-repos-v2";
+    const GH_CACHE_TTL = 15 * 60 * 1000;
+    const GH_LIMIT = 6;
+    const GH_EXCLUDE = new Set(["oliver-lebaigue-bright-bench", "oliver-lebaigue"]);
+
+    const ghNames = {
+        glyphix: "Glyphix",
+        "Flux-OS-Revived": "Flux-OS",
+        "pedro-pathing--spaghetti-code": "Spaghetti Code",
+        "pet-paths": "Pet Paths",
+        "happy-hands-hideaway": "Happy Hands Hideaway",
+        "the-forever-bus": "The Forever Bus",
+        EmceeKB: "Emcee KB",
+        "firewall.exe": "Firewall.exe",
+    };
+
+    const ghDescriptions = {
+        glyphix: "Real-time music visualisation for the Nothing Phone Glyph Interface.",
+        "Flux-OS-Revived": "A 32-bit hobbyist operating system written from scratch in C and x86 Assembly.",
+        "pedro-pathing--spaghetti-code": "Software for FTC Team 39068 — autonomous routines, vision, and live telemetry.",
+        "pet-paths": "Community mapping for accessible local routes and safety data.",
+        "happy-hands-hideaway": "A website for a Welsh handmade clay art studio.",
+        "the-forever-bus": "A small web experiment about a bus that never stops.",
+        EmceeKB: "A knowledge base for an event MC.",
+        "firewall.exe": "A firewall app written in Python and shipped as an executable.",
+    };
+
+    const ghColors = {
+        C: "#555555",
+        "C++": "#f34b7d",
+        "C#": "#178600",
+        CSS: "#563d7c",
+        HTML: "#e34c26",
+        Java: "#b07219",
+        JavaScript: "#f1e05a",
+        Kotlin: "#a97bff",
+        Python: "#3572a5",
+        Shell: "#89e051",
+        TeX: "#3d6117",
+        TypeScript: "#3178c6",
+    };
+
+    const relativeFormatter =
+        typeof Intl !== "undefined" && "RelativeTimeFormat" in Intl
+            ? new Intl.RelativeTimeFormat(undefined, { numeric: "auto" })
+            : null;
+
+    const setGhStatus = (message) => {
+        if (ghStatus) ghStatus.textContent = message;
+    };
+
+    const formatRelative = (iso) => {
+        const then = new Date(iso).getTime();
+        if (!Number.isFinite(then)) return "";
+
+        const seconds = Math.round((then - Date.now()) / 1000);
+        const units = [
+            ["year", 31536000],
+            ["month", 2592000],
+            ["week", 604800],
+            ["day", 86400],
+            ["hour", 3600],
+            ["minute", 60],
+        ];
+
+        for (const [unit, size] of units) {
+            if (Math.abs(seconds) >= size) {
+                const value = Math.round(seconds / size);
+                if (relativeFormatter) return relativeFormatter.format(value, unit);
+                return `${Math.abs(value)} ${unit}${Math.abs(value) === 1 ? "" : "s"} ago`;
+            }
+        }
+
+        return "just now";
+    };
+
+    const createRepoCard = (repo) => {
+        const card = document.createElement("a");
+        card.className = "gh-card";
+        card.href = repo.html_url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+
+        const title = document.createElement("h3");
+        title.textContent = ghNames[repo.name] || repo.name.replace(/[-_]+/g, " ");
+        card.append(title);
+
+        const description = document.createElement("p");
+        description.className = "gh-desc";
+        description.textContent =
+            ghDescriptions[repo.name] || repo.description || "Open the repository to see what it does.";
+        card.append(description);
+
+        const meta = document.createElement("p");
+        meta.className = "gh-meta";
+
+        if (repo.language) {
+            const language = document.createElement("span");
+            language.className = "gh-lang";
+
+            const dot = document.createElement("span");
+            dot.className = "gh-dot";
+            dot.style.setProperty("--lang", ghColors[repo.language] || "var(--lime)");
+            dot.setAttribute("aria-hidden", "true");
+
+            language.append(dot, document.createTextNode(repo.language));
+            meta.append(language);
+        }
+
+        if (repo.stargazers_count > 0) {
+            const stars = document.createElement("span");
+            stars.textContent = `★ ${repo.stargazers_count}`;
+            meta.append(stars);
+        }
+
+        if (repo.pushed_at) {
+            const updated = document.createElement("span");
+            updated.textContent = `Updated ${formatRelative(repo.pushed_at)}`;
+            meta.append(updated);
+        }
+
+        card.append(meta);
+        return card;
+    };
+
+    const renderSkeletons = () => {
+        ghGrid.replaceChildren();
+
+        for (let index = 0; index < 3; index += 1) {
+            const card = document.createElement("div");
+            card.className = "gh-card";
+            card.setAttribute("aria-hidden", "true");
+
+            ["gh-skel gh-skel-title", "gh-skel gh-skel-line", "gh-skel gh-skel-line-short", "gh-skel gh-skel-foot"].forEach(
+                (className) => {
+                    const bar = document.createElement("span");
+                    bar.className = className;
+                    card.append(bar);
+                }
+            );
+
+            ghGrid.append(card);
+        }
+    };
+
+    const renderRepos = (repos) => {
+        ghGrid.replaceChildren(...repos.map(createRepoCard));
+        setGhStatus(`Updated live from GitHub · ${repos.length} recent repositories`);
+    };
+
+    const renderFallback = () => {
+        ghGrid.replaceChildren();
+
+        const box = document.createElement("p");
+        box.className = "gh-empty";
+        box.append(document.createTextNode("Live data is unavailable right now. "));
+
+        const link = document.createElement("a");
+        link.href = `https://github.com/${GH_USER}?tab=repositories`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Browse repositories on GitHub ↗";
+
+        box.append(link);
+        ghGrid.append(box);
+        setGhStatus("Showing a direct GitHub link instead.");
+    };
+
+    const readCache = () => {
+        try {
+            const raw = sessionStorage.getItem(GH_CACHE_KEY);
+            if (!raw) return null;
+
+            const cached = JSON.parse(raw);
+            if (!Array.isArray(cached.repos) || Date.now() - cached.time > GH_CACHE_TTL) return null;
+
+            return cached.repos;
+        } catch (error) {
+            return null;
+        }
+    };
+
+    const writeCache = (repos) => {
+        try {
+            sessionStorage.setItem(GH_CACHE_KEY, JSON.stringify({ time: Date.now(), repos }));
+        } catch (error) {
+            // Private modes can block storage; the live render still works.
+        }
+    };
+
+    const loadRepos = async () => {
+        const cached = readCache();
+
+        if (cached) {
+            renderRepos(cached);
+            return;
+        }
+
+        renderSkeletons();
+        setGhStatus("Fetching latest repositories from GitHub…");
+
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), 7000);
+
+        try {
+            const response = await fetch(
+                `https://api.github.com/users/${GH_USER}/repos?sort=pushed&direction=desc&per_page=100`,
+                {
+                    headers: { Accept: "application/vnd.github+json" },
+                    signal: controller.signal,
+                }
+            );
+
+            if (!response.ok) throw new Error(`GitHub responded ${response.status}`);
+
+            const repos = (await response.json())
+                .filter((repo) => !repo.fork && !repo.archived && !GH_EXCLUDE.has(repo.name))
+                .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+                .slice(0, GH_LIMIT);
+
+            if (repos.length === 0) throw new Error("No public repositories found");
+
+            writeCache(repos);
+            renderRepos(repos);
+        } catch (error) {
+            renderFallback();
+        } finally {
+            window.clearTimeout(timer);
+        }
+    };
+
+    loadRepos();
+}
+
+// Render a dark, theme-matched contribution heatmap.
+const ghHeatmap = document.querySelector("[data-gh-heatmap]");
+const ghHeatmapScroller = document.querySelector("[data-gh-heatmap-scroll]");
+const ghContributionTotal = document.querySelector("[data-gh-contrib-total]");
+
+if (ghHeatmap && ghContributionTotal) {
+    const renderContributionFallback = () => {
+        ghHeatmap.replaceChildren();
+        ghContributionTotal.textContent = "Contribution activity is unavailable right now.";
+        if (ghHeatmapScroller) ghHeatmapScroller.hidden = true;
+    };
+
+    const loadContributions = async () => {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), 7000);
+
+        try {
+            const response = await fetch(
+                "https://github-contributions-api.jogruber.de/v4/oliver-lebaigue-bright-bench?y=last",
+                { signal: controller.signal }
+            );
+
+            if (!response.ok) throw new Error(`Contribution service responded ${response.status}`);
+
+            const data = await response.json();
+            if (!Array.isArray(data.contributions) || data.contributions.length === 0) {
+                throw new Error("Contribution data is empty");
+            }
+
+            const svgNamespace = "http://www.w3.org/2000/svg";
+            const weeks = Math.ceil(data.contributions.length / 7);
+            ghHeatmap.setAttribute("viewBox", `0 0 ${34 + weeks * 12} 104`);
+
+            const contributions = document.createDocumentFragment();
+            let previousMonth = "";
+
+            data.contributions.forEach((contribution, index) => {
+                const date = new Date(`${contribution.date}T00:00:00`);
+                if (!Number.isFinite(date.getTime()) || !Number.isFinite(contribution.count)) return;
+
+                const week = Math.floor(index / 7);
+                const day = (date.getDay() + 6) % 7;
+                const x = 28 + week * 12;
+                const y = 16 + day * 12;
+                const level = Math.min(4, Math.max(0, Number(contribution.level) || 0));
+
+                if (date.getDate() <= 7 && date.toLocaleString(undefined, { month: "short" }) !== previousMonth) {
+                    const month = document.createElementNS(svgNamespace, "text");
+                    month.setAttribute("class", "gh-month-label");
+                    month.setAttribute("x", String(x));
+                    month.setAttribute("y", "10");
+                    month.textContent = date.toLocaleString(undefined, { month: "short" });
+                    contributions.append(month);
+                    previousMonth = date.toLocaleString(undefined, { month: "short" });
+                }
+
+                const cell = document.createElementNS(svgNamespace, "rect");
+                cell.setAttribute("class", "gh-cell");
+                cell.setAttribute("data-level", String(level));
+                cell.setAttribute("x", String(x));
+                cell.setAttribute("y", String(y));
+                cell.setAttribute("width", "9");
+                cell.setAttribute("height", "9");
+                cell.setAttribute("rx", "2");
+
+                const title = document.createElementNS(svgNamespace, "title");
+                title.textContent = `${contribution.count} contribution${contribution.count === 1 ? "" : "s"} on ${date.toLocaleDateString()}`;
+                cell.append(title);
+                contributions.append(cell);
+            });
+
+            const total = Number(data.total?.lastYear);
+            const contributionCount = Number.isFinite(total)
+                ? total
+                : data.contributions.reduce((sum, contribution) => sum + (Number(contribution.count) || 0), 0);
+
+            ghHeatmap.replaceChildren(contributions);
+            ghContributionTotal.textContent = `${contributionCount.toLocaleString()} contributions in the last year`;
+
+            if (ghHeatmapScroller && window.matchMedia("(max-width: 520px)").matches) {
+                ghHeatmapScroller.scrollLeft = ghHeatmapScroller.scrollWidth;
+            }
+        } catch (error) {
+            renderContributionFallback();
+        } finally {
+            window.clearTimeout(timer);
+        }
+    };
+
+    loadContributions();
+}
+
 // Keep the copyright year current.
 const year = document.getElementById("year");
 
 if (year) {
     year.textContent = String(new Date().getFullYear());
+}
+
+// Register the service worker so the site works offline.
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {
+            // Offline support is a progressive enhancement.
+        });
+    });
 }
