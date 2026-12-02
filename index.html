@@ -1,94 +1,451 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>amethysts home</title>
-        <link rel="stylesheet" href="style.css">
-        <script src="script.js" defer></script>
-        <!-- Set Meta Tags -->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+        <title>Oliver Lebaigue — Systems Programmer &amp; Designer</title>
+        <meta name="description" content="Oliver Lebaigue is a systems programmer and designer from Narberth, Wales. Founder of Luminus Labs, building Glyphix, Flux-OS, and honest tools at the intersection of code and craft.">
+        <meta name="author" content="Oliver Lebaigue">
+        <meta name="theme-color" content="#08090a">
+        <link rel="canonical" href="https://oliver.glyphix.site/">
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://oliver.glyphix.site/">
+        <meta property="og:title" content="Oliver Lebaigue — Systems Programmer &amp; Designer">
+        <meta property="og:description" content="Systems programmer and designer from Wales. Founder of Luminus Labs, building Glyphix, Flux-OS, and honest tools at the intersection of code and craft.">
+        <meta property="og:image" content="https://oliver.glyphix.site/assets/oliver.jpg">
+        <meta property="og:image:width" content="460">
+        <meta property="og:image:height" content="460">
+        <meta property="og:image:alt" content="Portrait of Oliver Lebaigue">
+        <meta name="twitter:card" content="summary">
+
+        <!-- Structured data -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": "Oliver Lebaigue",
+                "url": "https://oliver.glyphix.site/",
+                "image": "https://oliver.glyphix.site/assets/oliver.jpg",
+                "jobTitle": "Systems programmer and designer",
+                "email": "oliverlebaigue@gmail.com",
+                "worksFor": {
+                    "@type": "Organization",
+                    "name": "Luminus Labs",
+                    "url": "https://luminus-labs.netlify.app/"
+                },
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Narberth",
+                    "addressRegion": "Wales",
+                    "addressCountry": "GB"
+                },
+                "sameAs": [
+                    "https://github.com/oliver-lebaigue-bright-bench",
+                    "https://luminus-labs.netlify.app/",
+                    "https://glyphix.site/"
+                ]
+            }
+        </script>
+
+        <!-- Icons -->
         <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+        <link rel="icon" href="favicon/favicon.ico">
         <link rel="manifest" href="favicon/site.webmanifest">
+
+        <!-- Fonts -->
+        <link rel="preload" href="assets/Ndot57-Regular.otf" as="font" type="font/otf" crossorigin>
+        <link rel="preload" href="assets/NType82-Regular.otf" as="font" type="font/otf" crossorigin>
+
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
     </head>
 
     <body>
-        <br>
-        <br>
-        <div class="topbar">
-            <a href="https://github.com/amethystisonline">GitHub</a>
-            <a href="https://amethystweb.nekoweb.org">Other Web Site</a>
-            <a href="https://www.youtube.com/@amethyst2667">YouTube</a>
-            <a href="mailto:amethyst2667@proton.me" style="margin-right: 100px;">Email</a>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="introduction">
-            <img alt="Amethyst Profile Picture" src="https://github.com/amethystisonline.png" class="profile-pic">
-            <h1>Hey, I'm Amethyst</h1>
-        </div>
-        <br>
-        <br>
-        <br>
-        <div class="container">
-            <div class="card">
-                <h2>
-                    About Me
-                </h2>
-                <p>
-                    I'm amethyst, i play games and do programming. In addition i am studying computer science at level 3 in college.
-                </p>
-                <p>
-                    I am also participating in the FIRST robotics competition, with the Spaghetti Code team.
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <a class="wordmark" href="#top" aria-label="Oliver Lebaigue — home">
+                <span class="wordmark-mark" aria-hidden="true">OL</span>
+                <span class="wordmark-text">Oliver Lebaigue</span>
+            </a>
+
+            <nav class="nav" aria-label="Primary">
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+                <a href="#beyond">Beyond</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <a class="header-cta" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
+            </a>
+        </header>
+
+        <main id="main">
+            <!-- Hero -->
+            <section class="hero" id="top">
+                <div class="hero-copy" data-reveal>
+                    <p class="eyebrow">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Open to work · Narberth, Wales
+                    </p>
+
+                    <h1 class="hero-title">
+                        <span class="hero-first">Oliver</span>
+                        <span class="hero-last">Lebaigue</span>
+                    </h1>
+
+                    <p class="hero-lede">
+                        Systems programmer and designer building honest tools at the intersection of code and craft — from a 32-bit hobbyist operating system to Android apps that make Nothing phones feel alive.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#work">See my work</a>
+                        <a class="button button-ghost" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">
+                            GitHub <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+
+                    <ul class="hero-facts" aria-label="Quick facts">
+                        <li><span class="fact-key">Role</span> Systems programmer</li>
+                        <li><span class="fact-key">Founder</span> Luminus Labs</li>
+                        <li><span class="fact-key">Studying</span> Level 3 IT</li>
+                    </ul>
+                </div>
+
+                <figure class="hero-portrait" data-reveal>
+                    <div class="portrait-frame">
+                        <picture>
+                            <source srcset="assets/oliver.webp" type="image/webp">
+                            <img src="assets/oliver.jpg" alt="Portrait of Oliver Lebaigue" width="460" height="460" fetchpriority="high" decoding="async">
+                        </picture>
+                        <span class="portrait-corner" aria-hidden="true"></span>
+                    </div>
+                    <figcaption class="portrait-caption">
+                        <span>Oliver Lebaigue</span>
+                        <span>Narberth, Wales</span>
+                    </figcaption>
+                </figure>
+            </section>
+
+            <!-- Ticker -->
+            <div class="ticker" aria-hidden="true">
+                <div class="ticker-track">
+                    <span>Systems Programming</span><span class="ticker-dot">•</span>
+                    <span>C</span><span class="ticker-dot">•</span>
+                    <span>x86 Assembly</span><span class="ticker-dot">•</span>
+                    <span>Kotlin</span><span class="ticker-dot">•</span>
+                    <span>Android</span><span class="ticker-dot">•</span>
+                    <span>Robotics</span><span class="ticker-dot">•</span>
+                    <span>Photography</span><span class="ticker-dot">•</span>
+                    <span>Luminus Labs</span><span class="ticker-dot">•</span>
+                    <span>Systems Programming</span><span class="ticker-dot">•</span>
+                    <span>C</span><span class="ticker-dot">•</span>
+                    <span>x86 Assembly</span><span class="ticker-dot">•</span>
+                    <span>Kotlin</span><span class="ticker-dot">•</span>
+                    <span>Android</span><span class="ticker-dot">•</span>
+                    <span>Robotics</span><span class="ticker-dot">•</span>
+                    <span>Photography</span><span class="ticker-dot">•</span>
+                    <span>Luminus Labs</span><span class="ticker-dot">•</span>
+                </div>
+            </div>
+
+            <!-- About -->
+            <section class="section" id="about" aria-labelledby="about-title">
+                <div class="section-head" data-reveal>
+                    <p class="section-index">01</p>
+                    <h2 id="about-title">About</h2>
+                    <p class="section-note">Systems, craft, and curiosity</p>
+                </div>
+
+                <div class="about-grid">
+                    <p class="about-statement" data-reveal>
+                        I build honest tools at the intersection of code and craft — clarity over clutter, craft over scale.
+                    </p>
+
+                    <div class="about-body" data-reveal>
+                        <p>
+                            I'm a software engineer from Wales with a strong background in robotics. I've spent four years leading software for FTC teams, including a run that made us the first Welsh team to reach the UK National Championships and placed us in the top 11% nationally.
+                        </p>
+                        <p>
+                            I'm the founder of <a href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs</a>, a human-scale workshop where a small team builds honest tools. Our flagship project is <strong>Flux-OS</strong> — a 32-bit hobbyist operating system written from scratch in C and x86 Assembly, aiming for a minimalist, typography-driven desktop.
+                        </p>
+                        <p>
+                            Outside of code, I'm a photographer — my work has been sold in galleries and at events across Pembrokeshire. I also volunteered as a Young Scout Leader, where I planned activities, mentored younger Scouts, and was awarded the highest Scout award for my contributions.
+                        </p>
+
+                        <dl class="facts">
+                            <div class="fact">
+                                <dt>Based</dt>
+                                <dd>Narberth, Wales</dd>
+                            </div>
+                            <div class="fact">
+                                <dt>Studying</dt>
+                                <dd>Level 3 IT, Pembrokeshire College</dd>
+                            </div>
+                            <div class="fact">
+                                <dt>Founder</dt>
+                                <dd>Luminus Labs</dd>
+                            </div>
+                            <div class="fact">
+                                <dt>Open to</dt>
+                                <dd>Work &amp; collaborations</dd>
+                            </div>
+                        </dl>
+
+                        <div class="toolkit">
+                            <p class="toolkit-label">Toolkit</p>
+                            <ul class="tags" aria-label="Tools and technologies">
+                                <li>C</li>
+                                <li>x86 Assembly</li>
+                                <li>Kotlin</li>
+                                <li>Java</li>
+                                <li>Python</li>
+                                <li>JavaScript</li>
+                                <li>HTML/CSS</li>
+                                <li>Android</li>
+                                <li>Robotics</li>
+                                <li>UI/UX</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Work -->
+            <section class="section" id="work" aria-labelledby="work-title">
+                <div class="section-head" data-reveal>
+                    <p class="section-index">02</p>
+                    <h2 id="work-title">Selected work</h2>
+                    <p class="section-note">Systems software, mobile apps &amp; the web</p>
+                </div>
+
+                <div class="project-grid">
+                    <article class="project project-featured" data-reveal>
+                        <div class="project-top">
+                            <span class="project-num">01</span>
+                            <span class="project-status">Live on Android</span>
+                        </div>
+                        <h3>Glyphix</h3>
+                        <p>
+                            Real-time music visualisation for the Nothing Phone Glyph Interface — FFT-driven frequency mapping, 60 FPS light response, haptics, and flashlight sync. Built in Kotlin with independent zone control and 12-bit light depth.
+                        </p>
+                        <div class="glyph-viz" aria-hidden="true">
+                            <span style="--h: 32%; --d: 0s"></span>
+                            <span style="--h: 58%; --d: 0.1s"></span>
+                            <span style="--h: 84%; --d: 0.2s"></span>
+                            <span style="--h: 46%; --d: 0.3s"></span>
+                            <span style="--h: 72%; --d: 0.4s"></span>
+                            <span style="--h: 100%; --d: 0.5s"></span>
+                            <span style="--h: 64%; --d: 0.6s"></span>
+                            <span style="--h: 38%; --d: 0.7s"></span>
+                            <span style="--h: 78%; --d: 0.8s"></span>
+                            <span style="--h: 52%; --d: 0.9s"></span>
+                            <span style="--h: 90%; --d: 1s"></span>
+                            <span style="--h: 68%; --d: 1.1s"></span>
+                            <span style="--h: 42%; --d: 1.2s"></span>
+                            <span style="--h: 76%; --d: 1.3s"></span>
+                            <span style="--h: 56%; --d: 1.4s"></span>
+                            <span style="--h: 34%; --d: 1.5s"></span>
+                        </div>
+                        <div class="project-foot">
+                            <ul class="tags" aria-label="Technologies">
+                                <li>Kotlin</li>
+                                <li>Android</li>
+                                <li>Audio</li>
+                                <li>MIT</li>
+                            </ul>
+                            <div class="project-links">
+                                <a class="project-link" href="https://glyphix.site/" target="_blank" rel="noopener noreferrer">glyphix.site <span aria-hidden="true">↗</span></a>
+                                <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench/glyphix" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" data-reveal>
+                        <div class="project-top">
+                            <span class="project-num">02</span>
+                            <span class="project-status">Luminus Labs</span>
+                        </div>
+                        <h3>Flux-OS</h3>
+                        <p>
+                            A 32-bit hobbyist operating system written from scratch in C and x86 Assembly. Minimalist, typography-driven, and philosophically bare metal.
+                        </p>
+                        <div class="project-foot">
+                            <ul class="tags" aria-label="Technologies">
+                                <li>C</li>
+                                <li>x86 Assembly</li>
+                                <li>OS dev</li>
+                            </ul>
+                            <a class="project-link" href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project" data-reveal>
+                        <div class="project-top">
+                            <span class="project-num">03</span>
+                            <span class="project-status">Team project</span>
+                        </div>
+                        <h3>Spaghetti Code</h3>
+                        <p>
+                            Software for FTC Team 39068 “Spaghetti Code” at Pembrokeshire College — Java, Road Runner, OpenCV vision, and live telemetry for our rookie season.
+                        </p>
+                        <div class="project-foot">
+                            <ul class="tags" aria-label="Technologies">
+                                <li>Java</li>
+                                <li>Robotics</li>
+                                <li>FTC</li>
+                            </ul>
+                            <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench/pedro-pathing--spaghetti-code" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project" data-reveal>
+                        <div class="project-top">
+                            <span class="project-num">04</span>
+                            <span class="project-status">Live</span>
+                        </div>
+                        <h3>Pet Paths</h3>
+                        <p>
+                            A community mapping tool that turns fragmented local knowledge into shared, accessible route and safety data. Plain HTML, CSS, and JavaScript, with optional Firebase for dynamic features.
+                        </p>
+                        <div class="project-foot">
+                            <ul class="tags" aria-label="Technologies">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>Firebase</li>
+                            </ul>
+                            <div class="project-links">
+                                <a class="project-link" href="https://pet-paths.netlify.app/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                                <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench/pet-paths" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" data-reveal>
+                        <div class="project-top">
+                            <span class="project-num">05</span>
+                            <span class="project-status">Live</span>
+                        </div>
+                        <h3>Happy Hands Hideaway</h3>
+                        <p>
+                            A website for a Welsh handmade clay art studio — figurines, home decor, and personalised gifts, crafted with love in Wales.
+                        </p>
+                        <div class="project-foot">
+                            <ul class="tags" aria-label="Technologies">
+                                <li>Web</li>
+                                <li>Design</li>
+                                <li>Tailwind</li>
+                            </ul>
+                            <a class="project-link" href="https://happy-hands-hideaway.vercel.app/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="work-more" data-reveal>
+                    <p>
+                        <span class="work-more-label">Also in progress</span>
+                        NextBeat — a social music platform built for moments, not algorithms, with a democratic queue where every guest adds one song.
+                    </p>
+                    <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all repositories <span aria-hidden="true">↗</span></a>
+                </div>
+            </section>
+
+            <!-- Beyond the code -->
+            <section class="section" id="beyond" aria-labelledby="beyond-title">
+                <div class="section-head" data-reveal>
+                    <p class="section-index">03</p>
+                    <h2 id="beyond-title">Beyond the code</h2>
+                    <p class="section-note">Photography, community &amp; the odd adventure</p>
+                </div>
+
+                <div class="beyond-grid">
+                    <article class="beyond-card" data-reveal>
+                        <span class="beyond-num">01</span>
+                        <h3>Photography</h3>
+                        <p>
+                            My work has been sold in galleries and at events across Pembrokeshire. I've also worked as a commissioned event photographer.
+                        </p>
+                        <p class="beyond-tag">Galleries · Events · Pembrokeshire</p>
+                    </article>
+
+                    <article class="beyond-card" data-reveal>
+                        <span class="beyond-num">02</span>
+                        <h3>Young Scout Leader</h3>
+                        <p>
+                            I planned activities, mentored younger Scouts, and was awarded the highest Scout award for my contributions.
+                        </p>
+                        <p class="beyond-tag">Mentoring · Leadership · Community</p>
+                    </article>
+
+                    <article class="beyond-card" data-reveal>
+                        <span class="beyond-num">03</span>
+                        <h3>Community</h3>
+                        <p>
+                            Four years of dog walking and care for elderly neighbours, plus volunteering with Kent Wildlife Trust, VC Gallery, and Happy Hands Hideaway.
+                        </p>
+                        <p class="beyond-tag">Volunteering · Care · Pembrokeshire</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section class="section contact" id="contact" aria-labelledby="contact-title">
+                <div class="contact-inner" data-reveal>
+                    <p class="section-index">04</p>
+                    <h2 class="contact-title" id="contact-title">
+                        Let's make<br>
+                        <span class="accent">something good.</span>
+                    </h2>
+                    <p class="contact-lede">
+                        I'm open to work and always happy to talk about systems, Android, robotics, photography, or a good idea. Email is the fastest way to reach me.
+                    </p>
+                    <div class="contact-actions">
+                        <a class="button button-primary" href="mailto:oliverlebaigue@gmail.com">
+                            oliverlebaigue@gmail.com
+                        </a>
+                        <a class="button button-ghost" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">
+                            GitHub <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                    <div class="contact-links">
+                        <a href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs <span aria-hidden="true">↗</span></a>
+                        <a href="https://glyphix.site/" target="_blank" rel="noopener noreferrer">Glyphix <span aria-hidden="true">↗</span></a>
+                        <a href="https://pet-paths.netlify.app/" target="_blank" rel="noopener noreferrer">Pet Paths <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-main">
+                <p class="footer-name">Oliver Lebaigue</p>
+                <p class="footer-tagline">Systems programmer &amp; designer · Narberth, Wales</p>
+                <p class="footer-quote">“The void is not empty. It is full of potential.”</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer">
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+                <a href="#beyond">Beyond</a>
+                <a href="#contact">Contact</a>
+                <a href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs ↗</a>
+            </nav>
+
+            <div class="footer-meta">
+                <p>© <span id="year">2026</span> Oliver Lebaigue</p>
+                <p class="footer-credits">
+                    Typefaces: NDot57 &amp; NType82 by
+                    <a href="https://nothing.tech/" target="_blank" rel="noopener noreferrer">NOTHING</a>
                 </p>
             </div>
-            <div class="card">
-                <h2>
-                    Games I play
-                </h2>
-                <p>
-                    Minecraft
-                </p>
-                <p>
-                    Persona 5 Royal
-                </p>
-                <p>
-                    Persona 4 Golden
-                </p>
-                <p>
-                    Mataphor ReFantazio
-                </p>
-                <p>
-                    Pokemon Legends Z-A
-                </p>
-                <p>
-                    Call of Duty: Black Ops 3
-                </p>
-            </div>
-            <div class="card">
-                <h2>
-                    Projects
-                </h2>
-                <p>
-                    BashChat2 (Read more on my Main GitHub Page once the project is public)
-                </p>
-                <p>
-                    Spaghetti Code (Marketing and Advertisment)
-                </p>
-                <p>
-                    Learning C# (In Progress)
-                </p>
-                <p>
-                    ModernAmerica (Read on GitHub)
-                </p>
-                <p>
-                    amethystgame (Not Public on Github Currently)
-                </p>
-            </div>
-        </div>
+        </footer>
     </body>
 </html>

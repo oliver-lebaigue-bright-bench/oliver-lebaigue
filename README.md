@@ -1,9 +1,16 @@
-# amethyst2667
-My Personal Profile for my Github Page.
+# Oliver Lebaigue
+
+Personal website for Oliver Lebaigue — systems programmer and designer from Narberth, Wales.
+
+Live at [oliver.glyphix.site](https://oliver.glyphix.site).
+
+## Built with
+
+Plain HTML, CSS, and JavaScript. No build step, no dependencies.
 
 ## Credits
-NDot57 - [NOTHING(R)](https://nothing.tech/)
 
-NType82 - [NOTHING(R)](https://nothing.tech/)
+- NDot57 — [NOTHING](https://nothing.tech/)
+- NType82 — [NOTHING](https://nothing.tech/)
 
-New Website Design - [Oliver Lebaigue](https://github.com/oliver-lebaigue-bright-bench)
+Designed and built by [Oliver Lebaigue](https://github.com/oliver-lebaigue-bright-bench).
