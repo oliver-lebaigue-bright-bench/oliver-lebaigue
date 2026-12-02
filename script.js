@@ -47,6 +47,51 @@ if (canHover && !prefersReducedMotion) {
     });
 }
 
+// Tilt the portrait toward the pointer.
+const portrait = document.querySelector(".hero-portrait");
+
+if (portrait && canHover && !prefersReducedMotion) {
+    const maxTilt = 7;
+
+    portrait.addEventListener("pointermove", (event) => {
+        const bounds = portrait.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        portrait.style.setProperty("--ry", `${(x * maxTilt).toFixed(2)}deg`);
+        portrait.style.setProperty("--rx", `${(-y * maxTilt).toFixed(2)}deg`);
+    });
+
+    portrait.addEventListener("pointerleave", () => {
+        portrait.style.removeProperty("--rx");
+        portrait.style.removeProperty("--ry");
+    });
+}
+
+// Show how far through the page the reader is.
+const progressBar = document.querySelector(".scroll-progress span");
+
+if (progressBar) {
+    let progressQueued = false;
+
+    const updateProgress = () => {
+        const max = root.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+        progressBar.style.transform = `scaleX(${ratio})`;
+        progressQueued = false;
+    };
+
+    const requestProgress = () => {
+        if (progressQueued) return;
+        progressQueued = true;
+        requestAnimationFrame(updateProgress);
+    };
+
+    window.addEventListener("scroll", requestProgress, { passive: true });
+    window.addEventListener("resize", requestProgress, { passive: true });
+    window.addEventListener("load", updateProgress);
+    updateProgress();
+}
+
 // Highlight the nav link for the section currently in view.
 const navLinks = Array.from(document.querySelectorAll(".nav a"));
 const sectionTargets = navLinks

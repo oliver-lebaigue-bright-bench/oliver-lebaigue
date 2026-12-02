@@ -116,6 +116,27 @@ ul {
     transform: translateY(0.75rem);
 }
 
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 100%;
+    height: 2px;
+    background: rgba(201, 255, 74, 0.14);
+    pointer-events: none;
+}
+
+.scroll-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--lime);
+    box-shadow: 0 0 10px rgba(201, 255, 74, 0.65);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
 /* ---------------------------------------------------------
    Header
    --------------------------------------------------------- */
@@ -165,12 +186,13 @@ ul {
     color: var(--lime);
     font-size: 0.82rem;
     letter-spacing: 0;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.3s ease;
 }
 
 .wordmark:hover .wordmark-mark {
     background: var(--lime);
     color: var(--ink);
+    transform: rotate(-10deg);
 }
 
 .nav {
@@ -198,7 +220,7 @@ ul {
     background: rgba(243, 241, 232, 0.06);
 }
 
-.nav a[aria-current="true"]::before {
+.nav a::before {
     content: "";
     position: absolute;
     left: 50%;
@@ -207,7 +229,12 @@ ul {
     height: 3px;
     border-radius: 50%;
     background: var(--lime);
-    transform: translateX(-50%);
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.25s ease;
+}
+
+.nav a[aria-current="true"]::before {
+    transform: translateX(-50%) scale(1);
 }
 
 .header-cta {
@@ -265,12 +292,30 @@ main {
 }
 
 .section-head h2 {
+    position: relative;
     font-family: var(--display);
     font-size: clamp(1.7rem, 4.2vw, 2.9rem);
     font-weight: 400;
     letter-spacing: 0.01em;
     line-height: 1;
     text-transform: uppercase;
+}
+
+.section-head h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.6rem;
+    width: clamp(2rem, 4vw, 3.5rem);
+    height: 2px;
+    background: var(--lime);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.section-head.is-visible h2::after {
+    transform: scaleX(1);
 }
 
 .section-note {
@@ -309,6 +354,7 @@ main {
 }
 
 .button {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -316,6 +362,7 @@ main {
     padding: 0.85rem 1.5rem;
     border: 1px solid transparent;
     border-radius: 999px;
+    overflow: hidden;
     font-family: var(--display);
     font-size: 0.76rem;
     letter-spacing: 0.05em;
@@ -324,6 +371,20 @@ main {
     text-decoration: none;
     text-transform: uppercase;
     transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.38) 50%, transparent 68%);
+    transform: translateX(-130%);
+    transition: transform 0.6s ease;
+    pointer-events: none;
+}
+
+.button:hover::before {
+    transform: translateX(130%);
 }
 
 .button:hover {
@@ -349,6 +410,19 @@ main {
     background: rgba(243, 241, 232, 0.06);
 }
 
+.header-cta span,
+.button span,
+.project-link span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.header-cta:hover span,
+.button:hover span,
+.project-link:hover span {
+    transform: translate(2px, -2px);
+}
+
 /* ---------------------------------------------------------
    Hero
    --------------------------------------------------------- */
@@ -369,6 +443,56 @@ main {
     flex-direction: column;
     align-items: flex-start;
     gap: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+@keyframes heroRise {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes portraitRise {
+    from {
+        opacity: 0;
+        transform: translateY(26px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.hero-copy > * {
+    animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-copy > *:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.hero-copy > *:nth-child(2) {
+    animation-delay: 0.13s;
+}
+
+.hero-copy > *:nth-child(3) {
+    animation-delay: 0.21s;
+}
+
+.hero-copy > *:nth-child(4) {
+    animation-delay: 0.29s;
+}
+
+.hero-copy > *:nth-child(5) {
+    animation-delay: 0.37s;
+}
+
+.hero-portrait {
+    animation: portraitRise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
 }
 
 .hero-title {
@@ -396,6 +520,18 @@ main {
 @supports not (-webkit-text-stroke: 1px black) {
     .hero-last {
         color: var(--lime);
+    }
+}
+
+@supports (-webkit-text-stroke: 1px black) {
+    .hero-last {
+        animation: outlineBreathe 6s ease-in-out infinite;
+    }
+
+    @keyframes outlineBreathe {
+        50% {
+            -webkit-text-stroke-color: #e6ffb3;
+        }
     }
 }
 
@@ -443,19 +579,22 @@ main {
     position: relative;
     justify-self: end;
     width: min(100%, 26rem);
+    perspective: 1000px;
 }
 
 .portrait-frame {
     position: relative;
     border-radius: var(--radius);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     box-shadow:
         14px 14px 0 0 var(--lime-soft),
         15px 15px 0 0 var(--lime);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    will-change: transform;
 }
 
 .hero-portrait:hover .portrait-frame {
-    transform: translate(-3px, -3px);
+    transform: translate(-3px, -3px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     box-shadow:
         17px 17px 0 0 var(--lime-soft),
         18px 18px 0 0 var(--lime);
@@ -531,6 +670,10 @@ main {
 .ticker-track .ticker-dot {
     padding: 0;
     color: var(--lime);
+}
+
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
 }
 
 @keyframes ticker {
@@ -755,9 +898,19 @@ main {
     font-size: 0.7rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.project:hover .tags li {
+    border-color: rgba(201, 255, 74, 0.3);
+    color: var(--paper);
 }
 
 .project-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
     color: var(--paper);
     font-family: var(--display);
     font-size: 0.7rem;
@@ -765,10 +918,11 @@ main {
     text-decoration: none;
     text-transform: uppercase;
     white-space: nowrap;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, background-size 0.25s ease;
 }
 
 a.project-link:hover {
+    background-size: 100% 1px;
     color: var(--lime);
 }
 
@@ -798,8 +952,17 @@ a.project-link:hover {
     min-height: 8%;
     border-radius: 2px;
     background: linear-gradient(to top, rgba(201, 255, 74, 0.18), var(--lime));
+    box-shadow: 0 0 14px rgba(201, 255, 74, 0.22);
     transform-origin: bottom;
     animation: glyph 2.4s ease-in-out var(--d, 0s) infinite alternate;
+}
+
+.glyph-viz span:nth-child(3n) {
+    animation-duration: 2.9s;
+}
+
+.glyph-viz span:nth-child(4n) {
+    animation-duration: 2.1s;
 }
 
 @keyframes glyph {
@@ -919,6 +1082,14 @@ a.project-link:hover {
     border-radius: 50%;
     background: radial-gradient(circle, rgba(201, 255, 74, 0.09), transparent 65%);
     pointer-events: none;
+    animation: contactGlow 9s ease-in-out infinite alternate;
+}
+
+@keyframes contactGlow {
+    to {
+        transform: translate(-50%, -50%) scale(1.12);
+        opacity: 0.55;
+    }
 }
 
 .contact-inner {
@@ -1222,6 +1393,19 @@ a.project-link:hover {
         opacity: 1;
         transform: none;
     }
+
+    .hero-copy > *,
+    .hero-portrait {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }    .section-head h2::after {
+        transform: scaleX(1);
+    }
+
+    .ticker-track {
+        animation: none;
+    }
 }
 
 @media print {
@@ -1231,6 +1415,7 @@ a.project-link:hover {
     }
 
     .site-header,
+    .scroll-progress,
     .ticker,
     .hero-actions,
     .contact-actions,
