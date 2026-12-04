@@ -296,10 +296,13 @@ const ghStatus = document.querySelector("[data-gh-status]");
 
 if (ghGrid) {
     const GH_USER = "oliver-lebaigue-bright-bench";
-    const GH_CACHE_KEY = "oliver-gh-repos-v2";
+    const GH_CACHE_KEY = "oliver-gh-repos-v3";
     const GH_CACHE_TTL = 15 * 60 * 1000;
     const GH_LIMIT = 6;
-    const GH_EXCLUDE = new Set(["oliver-lebaigue-bright-bench", "oliver-lebaigue"]);
+    const GH_EXCLUDE = new Set(["oliver-lebaigue-bright-bench", "oliver-lebaigue", "predator"]);
+
+    const isVisibleRepo = (repo) =>
+        !repo.fork && !repo.archived && !GH_EXCLUDE.has(String(repo.name).toLowerCase());
 
     const ghNames = {
         glyphix: "Glyphix",
@@ -494,7 +497,7 @@ if (ghGrid) {
         const cached = readCache();
 
         if (cached) {
-            renderRepos(cached);
+            renderRepos(cached.filter(isVisibleRepo));
             return;
         }
 
@@ -516,7 +519,7 @@ if (ghGrid) {
             if (!response.ok) throw new Error(`GitHub responded ${response.status}`);
 
             const repos = (await response.json())
-                .filter((repo) => !repo.fork && !repo.archived && !GH_EXCLUDE.has(repo.name))
+                .filter(isVisibleRepo)
                 .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
                 .slice(0, GH_LIMIT);
 
