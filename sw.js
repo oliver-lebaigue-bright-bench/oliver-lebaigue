@@ -1,6 +1,6 @@
 // Oliver Lebaigue — offline support
 
-const CACHE_NAME = "oliver-v8";
+const CACHE_NAME = "oliver-v9";
 
 const CORE_ASSETS = [
     "./",
@@ -21,7 +21,7 @@ const CORE_ASSETS = [
     "./assets/Ndot57-Regular.otf",
     "./assets/NType82-Regular.otf",
     "./assets/oliver.webp",
-    "./assets/oliver.jpg",
+    "./assets/oliver-og.jpg",
     "./assets/oliver-lebaigue-cv.pdf",
 ];
 

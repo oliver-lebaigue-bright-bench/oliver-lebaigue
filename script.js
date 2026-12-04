@@ -5,6 +5,30 @@ root.classList.add("js");
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Fade the portrait in over its blurred placeholder once it has loaded.
+const portraitFrame = document.querySelector(".portrait-frame");
+const portraitImage = portraitFrame ? portraitFrame.querySelector("img") : null;
+
+if (portraitFrame && portraitImage) {
+    const revealPortrait = () => portraitFrame.classList.add("is-loaded");
+
+    if (portraitImage.complete && portraitImage.naturalWidth > 0) {
+        revealPortrait();
+    } else {
+        portraitImage.addEventListener("load", revealPortrait, { once: true });
+        portraitImage.addEventListener("error", revealPortrait, { once: true });
+    }
+}
+
+// Retire the first-load progress sweep after it has faded.
+const loadBar = document.querySelector(".load-bar");
+
+if (loadBar) {
+    loadBar.addEventListener("animationend", (event) => {
+        if (event.animationName === "loadBarFade") loadBar.remove();
+    });
+}
+
 // Split the hero name into individually animated letters.
 if (!prefersReducedMotion) {
     document.querySelectorAll('[data-split="chars"]').forEach((item) => {

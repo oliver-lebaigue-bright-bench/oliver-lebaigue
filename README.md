@@ -10,7 +10,7 @@ Live at [oliver.glyphix.site](https://oliver.glyphix.site).
 - Live GitHub showcase that pulls recent public repositories from the GitHub API.
 - CV at `cv.html`, plus a generated two-page PDF at `assets/oliver-lebaigue-cv.pdf`.
 - Installable PWA with a service worker, offline fallback, and a custom 404 page.
-- Scroll reveals, pointer interactions, and motion that respects `prefers-reduced-motion`.
+- Scroll reveals, a first-load intro, pointer interactions, and motion that respects `prefers-reduced-motion`.
 
 ## Built with
 

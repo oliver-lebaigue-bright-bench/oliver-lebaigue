@@ -264,6 +264,39 @@
             }
 
             /* Motion: page transition, entrance cascade and quiet hover feedback. */
+            .load-bar {
+                position: fixed;
+                inset: 0 0 auto;
+                z-index: 70;
+                height: 2px;
+                pointer-events: none;
+                animation: cvLoadFade 0.5s ease 1.05s forwards;
+            }
+
+            .load-bar span {
+                display: block;
+                width: 100%;
+                height: 100%;
+                background: var(--lime);
+                box-shadow: 0 0 16px rgba(201, 255, 74, 0.8);
+                transform: scaleX(0);
+                transform-origin: left;
+                animation: cvLoadFill 0.95s cubic-bezier(0.65, 0, 0.35, 1) 0.05s forwards;
+            }
+
+            @keyframes cvLoadFill {
+                to {
+                    transform: scaleX(1);
+                }
+            }
+
+            @keyframes cvLoadFade {
+                to {
+                    opacity: 0;
+                    visibility: hidden;
+                }
+            }
+
             @view-transition {
                 navigation: auto;
             }
@@ -374,6 +407,10 @@
                     animation: none;
                 }
 
+                .load-bar {
+                    display: none;
+                }
+
                 .entry,
                 .tags li {
                     transition: none;
@@ -390,6 +427,10 @@
                 header,
                 section {
                     animation: none !important;
+                }
+
+                .load-bar {
+                    display: none;
                 }
 
                 .entry:hover {
@@ -486,6 +527,7 @@
     </head>
 
     <body>
+        <div class="load-bar" aria-hidden="true"><span></span></div>
         <main class="page">
             <div class="actions">
                 <a class="button button-primary" href="assets/oliver-lebaigue-cv.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
