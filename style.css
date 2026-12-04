@@ -256,30 +256,9 @@ ul {
     animation-delay: 0.16s;
 }
 
-.wordmark-mark {
-    position: relative;
-}
-
-.wordmark-mark::after {
-    content: "";
-    position: absolute;
-    inset: -5px;
-    border: 1px solid rgba(201, 255, 74, 0.28);
-    border-radius: 50%;
-    animation: markOrbit 3.6s ease-in-out infinite;
-}
-
-@keyframes markOrbit {
-    50% {
-        transform: scale(1.14) rotate(18deg);
-        opacity: 0.35;
-    }
-}
-
 .wordmark {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
     color: var(--paper);
     font-family: var(--display);
     font-size: 0.8rem;
@@ -289,23 +268,12 @@ ul {
     white-space: nowrap;
 }
 
-.wordmark-mark {
-    display: grid;
-    place-items: center;
-    width: 2.15rem;
-    height: 2.15rem;
-    border: 1px solid var(--lime);
-    border-radius: 50%;
-    color: var(--lime);
-    font-size: 0.82rem;
-    letter-spacing: 0;
-    transition: background 0.2s ease, color 0.2s ease, transform 0.3s ease;
+.wordmark-text {
+    transition: color 0.2s ease;
 }
 
-.wordmark:hover .wordmark-mark {
-    background: var(--lime);
-    color: var(--ink);
-    transform: rotate(-10deg);
+.wordmark:hover .wordmark-text {
+    color: var(--lime);
 }
 
 .nav {
@@ -2060,8 +2028,8 @@ a.project-link:hover {
         display: none;
     }
 
-    .wordmark-text {
-        display: none;
+    .wordmark {
+        font-size: 0.72rem;
     }
 
     .section-head {
@@ -2223,7 +2191,6 @@ a.project-link:hover {
     .portrait-corner::after,
     .contact-title .accent,
     .section.is-inview .section-index,
-    .wordmark-mark::after,
     .error-shell,
     .error-shell > *,
     .offline-shell,

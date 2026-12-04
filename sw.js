@@ -1,6 +1,6 @@
 // Oliver Lebaigue — offline support
 
-const CACHE_NAME = "oliver-v7";
+const CACHE_NAME = "oliver-v8";
 
 const CORE_ASSETS = [
     "./",
@@ -11,6 +11,7 @@ const CORE_ASSETS = [
     "./style.css",
     "./script.js",
     "./favicon/site.webmanifest",
+    "./favicon/favicon.svg",
     "./favicon/favicon.ico",
     "./favicon/favicon-32x32.png",
     "./favicon/favicon-16x16.png",
