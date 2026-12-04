@@ -60,6 +60,78 @@ body {
     text-rendering: optimizeLegibility;
 }
 
+/* Slow ambient light behind everything. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -15%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(38% 32% at 24% 28%, rgba(201, 255, 74, 0.085), transparent 70%),
+        radial-gradient(34% 30% at 78% 70%, rgba(201, 255, 74, 0.055), transparent 70%);
+    animation: ambientDrift 26s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+/* Cursor spotlight. Only enabled once a fine pointer moves. */
+@media (hover: hover) and (pointer: fine) {
+    body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(
+            520px circle at var(--cursor-x, 50%) var(--cursor-y, 32%),
+            rgba(201, 255, 74, 0.065),
+            transparent 62%
+        );
+        opacity: 0;
+        transition: opacity 0.6s ease;
+    }
+
+    body.has-pointer::after {
+        opacity: 1;
+    }
+}
+
+@keyframes ambientDrift {
+    from {
+        transform: translate3d(-1.5%, -1%, 0) scale(1);
+    }
+    to {
+        transform: translate3d(1.5%, 1.5%, 0) scale(1.07) rotate(0.6deg);
+    }
+}
+
+/* Cross-document page transitions. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: pageLeave 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+    animation: pageEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageLeave {
+    to {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.998);
+    }
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.995);
+    }
+}
+
 ::selection {
     background: var(--lime);
     color: var(--ink);
@@ -163,6 +235,47 @@ ul {
     background: rgba(8, 9, 10, 0.9);
 }
 
+@keyframes headerDrop {
+    from {
+        opacity: 0;
+        translate: 0 -12px;
+    }
+}
+
+.site-header .wordmark,
+.site-header .nav,
+.site-header .header-cta {
+    animation: headerDrop 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.site-header .nav {
+    animation-delay: 0.08s;
+}
+
+.site-header .header-cta {
+    animation-delay: 0.16s;
+}
+
+.wordmark-mark {
+    position: relative;
+}
+
+.wordmark-mark::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 1px solid rgba(201, 255, 74, 0.28);
+    border-radius: 50%;
+    animation: markOrbit 3.6s ease-in-out infinite;
+}
+
+@keyframes markOrbit {
+    50% {
+        transform: scale(1.14) rotate(18deg);
+        opacity: 0.35;
+    }
+}
+
 .wordmark {
     display: inline-flex;
     align-items: center;
@@ -211,13 +324,17 @@ ul {
     letter-spacing: 0.08em;
     text-decoration: none;
     text-transform: uppercase;
-    transition: color 0.2s ease, background 0.2s ease;
+    transition: color 0.2s ease, background 0.2s ease, translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav a:hover,
 .nav a[aria-current="true"] {
     color: var(--paper);
     background: rgba(243, 241, 232, 0.06);
+}
+
+.nav a:hover {
+    translate: 0 -2px;
 }
 
 .nav a::before {
@@ -251,7 +368,8 @@ ul {
     text-decoration: none;
     text-transform: uppercase;
     white-space: nowrap;
-    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease,
+        translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .header-cta:hover {
@@ -270,10 +388,29 @@ main {
 }
 
 .section {
+    position: relative;
     max-width: var(--max-width);
     margin: 0 auto;
     padding: clamp(4.5rem, 10vw, 8rem) var(--gutter);
     border-top: 1px solid var(--line);
+}
+
+.section::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 255, 74, 0.72), transparent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.section.is-inview::after {
+    transform: scaleX(1);
 }
 
 .section-head {
@@ -370,7 +507,10 @@ main {
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
-    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    isolation: isolate;
+    transition: transform 0.2s ease, translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease,
+        border-color 0.2s ease, color 0.2s ease, box-shadow 0.3s ease;
 }
 
 .button::before {
@@ -391,6 +531,10 @@ main {
     transform: translateY(-2px);
 }
 
+.button:active {
+    transform: translateY(0) scale(0.985);
+}
+
 .button-primary {
     background: var(--lime);
     color: var(--ink);
@@ -398,6 +542,7 @@ main {
 
 .button-primary:hover {
     background: #d6ff70;
+    box-shadow: 0 12px 32px -14px rgba(201, 255, 74, 0.75);
 }
 
 .button-ghost {
@@ -408,6 +553,30 @@ main {
 .button-ghost:hover {
     border-color: var(--paper);
     background: rgba(243, 241, 232, 0.06);
+    box-shadow: 0 12px 30px -20px rgba(201, 255, 74, 0.5);
+}
+
+.ripple {
+    position: absolute;
+    z-index: -1;
+    width: var(--ripple-size, 12px);
+    height: var(--ripple-size, 12px);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.32);
+    transform: translate(-50%, -50%) scale(0);
+    animation: rippleOut 0.65s ease-out forwards;
+    pointer-events: none;
+}
+
+.button-primary .ripple {
+    background: rgba(8, 9, 10, 0.18);
+}
+
+@keyframes rippleOut {
+    to {
+        transform: translate(-50%, -50%) scale(2.4);
+        opacity: 0;
+    }
 }
 
 .header-cta span,
@@ -535,6 +704,24 @@ main {
     }
 }
 
+.hero-title .split-char {
+    display: inline-block;
+    transform-origin: 50% 100%;
+    animation: charRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.16s + var(--i, 0) * 0.042s);
+}
+
+@keyframes charRise {
+    from {
+        opacity: 0;
+        transform: translateY(0.8em) rotateX(-55deg) rotate(2deg);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 .hero-lede {
     max-width: 34rem;
     color: var(--muted);
@@ -585,12 +772,36 @@ main {
 .portrait-frame {
     position: relative;
     border-radius: var(--radius);
+    overflow: hidden;
+    isolation: isolate;
     transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     box-shadow:
         14px 14px 0 0 var(--lime-soft),
         15px 15px 0 0 var(--lime);
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     will-change: transform;
+}
+
+.portrait-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(180deg, transparent 20%, rgba(201, 255, 74, 0.1) 50%, transparent 80%);
+    transform: translateY(-130%);
+    animation: portraitScan 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+}
+
+@keyframes portraitScan {
+    0%,
+    18% {
+        transform: translateY(-130%);
+    }
+    68%,
+    100% {
+        transform: translateY(130%);
+    }
 }
 
 .hero-portrait:hover .portrait-frame {
@@ -623,6 +834,24 @@ main {
     border-radius: 50%;
     background: var(--lime);
     box-shadow: 0 0 0 4px rgba(8, 9, 10, 0.45);
+    z-index: 3;
+}
+
+.portrait-corner::after {
+    content: "";
+    position: absolute;
+    inset: -0.4rem;
+    border: 1px solid rgba(201, 255, 74, 0.55);
+    border-radius: 50%;
+    animation: cornerPulse 2.8s ease-out infinite;
+}
+
+@keyframes cornerPulse {
+    70%,
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
 }
 
 .portrait-caption {
@@ -635,6 +864,16 @@ main {
     font-size: 0.66rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+}
+
+.hero-portrait .portrait-caption {
+    animation: captionFloat 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes captionFloat {
+    to {
+        translate: 0 -4px;
+    }
 }
 
 /* ---------------------------------------------------------
@@ -742,6 +981,13 @@ main {
 .fact {
     padding: 1.1rem 1rem 1.1rem 0;
     border-bottom: 1px solid var(--line);
+    transition: background 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.fact:hover {
+    transform: translateX(4px);
+    border-bottom-color: rgba(201, 255, 74, 0.45);
+    background: linear-gradient(90deg, rgba(201, 255, 74, 0.07), transparent 70%);
 }
 
 .fact dt {
@@ -792,7 +1038,11 @@ main {
     border-radius: var(--radius);
     background: linear-gradient(180deg, rgba(243, 241, 232, 0.035), rgba(243, 241, 232, 0.008));
     overflow: hidden;
-    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --lift: 0px;
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(var(--lift));
+    transition: border-color 0.25s ease, transform 0.22s ease, background 0.25s ease, box-shadow 0.35s ease;
 }
 
 .project::after {
@@ -809,7 +1059,10 @@ main {
 
 .project:hover {
     border-color: rgba(201, 255, 74, 0.45);
-    transform: translateY(-4px);
+    --lift: -4px;
+    box-shadow:
+        0 28px 70px -42px rgba(201, 255, 74, 0.75),
+        0 0 0 1px rgba(201, 255, 74, 0.08) inset;
 }
 
 .project:hover::after {
@@ -898,7 +1151,15 @@ main {
     font-size: 0.7rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    transition: border-color 0.25s ease, color 0.25s ease;
+    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease,
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tags li:hover {
+    transform: translateY(-2px);
+    border-color: rgba(201, 255, 74, 0.7);
+    background: rgba(201, 255, 74, 0.1);
+    color: var(--paper);
 }
 
 .project:hover .tags li {
@@ -985,6 +1246,13 @@ a.project-link:hover {
     border: 1px dashed var(--line);
     border-radius: var(--radius);
     background: rgba(243, 241, 232, 0.02);
+    transition: border-color 0.3s ease, background 0.3s ease, translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-more:hover {
+    translate: 0 -2px;
+    border-color: rgba(201, 255, 74, 0.45);
+    background: rgba(201, 255, 74, 0.035);
 }
 
 .work-more p {
@@ -1183,13 +1451,18 @@ a.project-link:hover {
     border-radius: 12px;
     background: rgba(243, 241, 232, 0.02);
     text-decoration: none;
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --lift: 0px;
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(var(--lift));
+    transition: transform 0.22s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.35s ease;
 }
 
 .gh-card:hover {
-    transform: translateY(-3px);
+    --lift: -3px;
     border-color: rgba(201, 255, 74, 0.4);
     background: rgba(201, 255, 74, 0.04);
+    box-shadow: 0 24px 50px -38px rgba(201, 255, 74, 0.7);
 }
 
 .gh-card h3 {
@@ -1311,12 +1584,17 @@ a.project-link:hover {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: linear-gradient(180deg, rgba(243, 241, 232, 0.03), transparent);
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --lift: 0px;
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(var(--lift));
+    transition: border-color 0.25s ease, transform 0.22s ease, box-shadow 0.35s ease;
 }
 
 .beyond-card:hover {
     border-color: rgba(201, 255, 74, 0.4);
-    transform: translateY(-3px);
+    --lift: -3px;
+    box-shadow: 0 26px 60px -42px rgba(201, 255, 74, 0.7);
 }
 
 .beyond-num {
@@ -1441,11 +1719,12 @@ a.project-link:hover {
 .contact-links a {
     color: var(--muted);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-links a:hover {
     color: var(--lime);
+    transform: translateY(-2px);
 }
 
 /* ---------------------------------------------------------
@@ -1453,6 +1732,8 @@ a.project-link:hover {
    --------------------------------------------------------- */
 
 .site-footer {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 2rem 3rem;
@@ -1496,11 +1777,61 @@ a.project-link:hover {
 .footer-nav a {
     color: var(--muted);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .footer-nav a:hover {
     color: var(--lime);
+    transform: translateY(-2px);
+}
+
+.footer-marquee {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    margin-top: 0.5rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.footer-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: footerMarquee 38s linear infinite;
+}
+
+.footer-marquee span {
+    padding: 0 1.1rem;
+    color: transparent;
+    font-family: var(--display);
+    font-size: clamp(1.7rem, 4.8vw, 3.4rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    -webkit-text-stroke: 1px rgba(243, 241, 232, 0.26);
+}
+
+.footer-marquee span:nth-child(4n + 1) {
+    color: var(--paper);
+    -webkit-text-stroke: 0;
+}
+
+.footer-marquee span:nth-child(4n + 3) {
+    color: var(--lime);
+    -webkit-text-stroke: 0;
+}
+
+.footer-marquee:hover .footer-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes footerMarquee {
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 .footer-meta {
@@ -1530,18 +1861,161 @@ a.project-link:hover {
 }
 
 /* ---------------------------------------------------------
-   Reveal animation
+   Reveal, stagger, tilt and ambient motion
    --------------------------------------------------------- */
 
 .js [data-reveal] {
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(26px);
+    filter: blur(4px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js [data-reveal="left"] {
+    transform: translateX(-30px);
+}
+
+.js [data-reveal="right"] {
+    transform: translateX(30px);
+}
+
+.js [data-reveal="scale"] {
+    transform: translateY(16px) scale(0.96);
 }
 
 .js [data-reveal].is-visible {
     opacity: 1;
     transform: none;
+    filter: none;
+}
+
+.js [data-stagger] > * {
+    opacity: 0;
+    translate: 0 18px;
+    transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), translate 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js [data-stagger].is-visible > * {
+    opacity: 1;
+    translate: 0 0;
+}
+
+[data-parallax] {
+    translate: 0 var(--parallax-y, 0px);
+    will-change: translate;
+}
+
+[data-tilt] {
+    transform-style: preserve-3d;
+}
+
+[data-tilt].is-tilting {
+    transition-duration: 0.08s;
+}
+
+/* Section index glow once the section comes into view. */
+.section.is-inview .section-index {
+    animation: indexGlow 5.5s ease-in-out infinite;
+}
+
+@keyframes indexGlow {
+    50% {
+        color: #e6ffb3;
+        text-shadow: 0 0 18px rgba(201, 255, 74, 0.55);
+    }
+}
+
+.contact-title .accent {
+    display: inline-block;
+    animation: accentBreathe 5s ease-in-out infinite alternate;
+}
+
+@keyframes accentBreathe {
+    to {
+        color: #e6ffb3;
+        text-shadow: 0 0 34px rgba(201, 255, 74, 0.32);
+    }
+}
+
+/* GitHub heatmap cascade and card entrance. */
+.gh-cell {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: fill 0.2s ease, scale 0.18s ease;
+}
+
+.gh-cell:hover {
+    scale: 1.55;
+}
+
+.gh-cell.is-entering {
+    animation: cellIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--week, 0) * 9ms);
+}
+
+@keyframes cellIn {
+    from {
+        opacity: 0;
+        scale: 0.3;
+    }
+}
+
+.gh-card {
+    animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 65ms);
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        translate: 0 14px;
+    }
+}
+
+/* Error and offline pages get the same entrance language. */
+.error-shell,
+.offline-shell {
+    animation: shellIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.error-shell > *,
+.offline-shell > * {
+    animation: riseIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.error-shell > :nth-child(1),
+.offline-shell > :nth-child(1) {
+    animation-delay: 0.08s;
+}
+
+.error-shell > :nth-child(2),
+.offline-shell > :nth-child(2) {
+    animation-delay: 0.16s;
+}
+
+.error-shell > :nth-child(3),
+.offline-shell > :nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+.error-shell > :nth-child(4),
+.offline-shell > :nth-child(4) {
+    animation-delay: 0.32s;
+}
+
+@keyframes shellIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.985);
+    }
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        translate: 0 16px;
+    }
 }
 
 /* ---------------------------------------------------------
@@ -1713,6 +2187,12 @@ a.project-link:hover {
     .js [data-reveal] {
         opacity: 1;
         transform: none;
+        filter: none;
+    }
+
+    .js [data-stagger] > * {
+        opacity: 1;
+        translate: none;
     }
 
     .hero-copy > *,
@@ -1722,18 +2202,48 @@ a.project-link:hover {
         animation: none;
     }
 
-    .section-head h2::after {
+    .hero-title .split-char {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    .section-head h2::after,
+    .section::after {
         transform: scaleX(1);
     }
 
     .ticker-track,
     .gh-pulse,
-    .gh-skel {
+    .gh-skel,
+    .gh-card,
+    .gh-cell.is-entering,
+    .footer-marquee-track,
+    .portrait-frame::after,
+    .portrait-corner::after,
+    .contact-title .accent,
+    .section.is-inview .section-index,
+    .wordmark-mark::after,
+    .error-shell,
+    .error-shell > *,
+    .offline-shell,
+    .offline-shell > * {
         animation: none;
+    }
+
+    body::before,
+    body::after {
+        animation: none;
+        opacity: 0;
     }
 }
 
 @media print {
+    body::before,
+    body::after {
+        display: none;
+    }
+
     body {
         background: #fff;
         color: #000;

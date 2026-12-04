@@ -96,9 +96,9 @@
                         Open to work · Narberth, Wales
                     </p>
 
-                    <h1 class="hero-title">
-                        <span class="hero-first">Oliver</span>
-                        <span class="hero-last">Lebaigue</span>
+                    <h1 class="hero-title" aria-label="Oliver Lebaigue">
+                        <span class="hero-first" data-split="chars">Oliver</span>
+                        <span class="hero-last" data-split="chars">Lebaigue</span>
                     </h1>
 
                     <p class="hero-lede">
@@ -120,7 +120,7 @@
                     </ul>
                 </div>
 
-                <figure class="hero-portrait">
+                <figure class="hero-portrait" data-parallax="0.06">
                     <div class="portrait-frame">
                         <picture>
                             <source srcset="assets/oliver.webp" type="image/webp">
@@ -181,7 +181,7 @@
                             Outside of code, I'm a photographer — my work has been sold in galleries and at events across Pembrokeshire. I also volunteered as a Young Scout Leader, where I planned activities, mentored younger Scouts, and was awarded the highest Scout award for my contributions.
                         </p>
 
-                        <dl class="facts">
+                        <dl class="facts" data-stagger>
                             <div class="fact">
                                 <dt>Based</dt>
                                 <dd>Narberth, Wales</dd>
@@ -202,7 +202,7 @@
 
                         <div class="toolkit">
                             <p class="toolkit-label">Toolkit</p>
-                            <ul class="tags" aria-label="Tools and technologies">
+                            <ul class="tags" aria-label="Tools and technologies" data-stagger>
                                 <li>C</li>
                                 <li>x86 Assembly</li>
                                 <li>Kotlin</li>
@@ -227,8 +227,8 @@
                     <p class="section-note">Systems software, mobile apps &amp; the web</p>
                 </div>
 
-                <div class="project-grid">
-                    <article class="project project-featured" data-reveal>
+                <div class="project-grid" data-stagger>
+                    <article class="project project-featured" data-tilt>
                         <div class="project-top">
                             <span class="project-num">01</span>
                             <span class="project-status">Live on Android</span>
@@ -269,7 +269,7 @@
                         </div>
                     </article>
 
-                    <article class="project" data-reveal>
+                    <article class="project" data-tilt>
                         <div class="project-top">
                             <span class="project-num">02</span>
                             <span class="project-status">Luminus Labs</span>
@@ -288,7 +288,7 @@
                         </div>
                     </article>
 
-                    <article class="project" data-reveal>
+                    <article class="project" data-tilt>
                         <div class="project-top">
                             <span class="project-num">03</span>
                             <span class="project-status">Team project</span>
@@ -307,7 +307,7 @@
                         </div>
                     </article>
 
-                    <article class="project" data-reveal>
+                    <article class="project" data-tilt>
                         <div class="project-top">
                             <span class="project-num">04</span>
                             <span class="project-status">Live</span>
@@ -330,7 +330,7 @@
                         </div>
                     </article>
 
-                    <article class="project" data-reveal>
+                    <article class="project" data-tilt>
                         <div class="project-top">
                             <span class="project-num">05</span>
                             <span class="project-status">Live</span>
@@ -410,8 +410,8 @@
                     <p class="section-note">Photography, community &amp; the odd adventure</p>
                 </div>
 
-                <div class="beyond-grid">
-                    <article class="beyond-card" data-reveal>
+                <div class="beyond-grid" data-stagger>
+                    <article class="beyond-card" data-tilt>
                         <span class="beyond-num">01</span>
                         <h3>Photography</h3>
                         <p>
@@ -420,7 +420,7 @@
                         <p class="beyond-tag">Galleries · Events · Pembrokeshire</p>
                     </article>
 
-                    <article class="beyond-card" data-reveal>
+                    <article class="beyond-card" data-tilt>
                         <span class="beyond-num">02</span>
                         <h3>Young Scout Leader</h3>
                         <p>
@@ -429,7 +429,7 @@
                         <p class="beyond-tag">Mentoring · Leadership · Community</p>
                     </article>
 
-                    <article class="beyond-card" data-reveal>
+                    <article class="beyond-card" data-tilt>
                         <span class="beyond-num">03</span>
                         <h3>Community</h3>
                         <p>
@@ -451,7 +451,7 @@
                     <p class="contact-lede">
                         I'm open to work and always happy to talk about systems, Android, robotics, photography, or a good idea. Email is the fastest way to reach me.
                     </p>
-                    <div class="contact-actions">
+                    <div class="contact-actions" data-stagger>
                         <a class="button button-primary" href="mailto:oliverwhite2711@gmail.com">
                             oliverwhite2711@gmail.com
                         </a>
@@ -459,7 +459,7 @@
                             GitHub <span aria-hidden="true">↗</span>
                         </a>
                     </div>
-                    <div class="contact-links">
+                    <div class="contact-links" data-stagger>
                         <a href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs <span aria-hidden="true">↗</span></a>
                         <a href="https://glyphix.site/" target="_blank" rel="noopener noreferrer">Glyphix <span aria-hidden="true">↗</span></a>
                         <a href="https://pet-paths.netlify.app/" target="_blank" rel="noopener noreferrer">Pet Paths <span aria-hidden="true">↗</span></a>
@@ -475,7 +475,7 @@
                 <p class="footer-quote">“The void is not empty. It is full of potential.”</p>
             </div>
 
-            <nav class="footer-nav" aria-label="Footer" data-reveal>
+            <nav class="footer-nav" aria-label="Footer" data-stagger>
                 <a href="#about">About</a>
                 <a href="#work">Work</a>
                 <a href="#beyond">Beyond</a>
@@ -485,7 +485,20 @@
                 <a href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs ↗</a>
             </nav>
 
-            <div class="footer-meta">
+            <div class="footer-marquee" aria-hidden="true">
+                <div class="footer-marquee-track">
+                    <span>Open to work</span><span>·</span>
+                    <span>Say hello</span><span>·</span>
+                    <span>Oliver Lebaigue</span><span>·</span>
+                    <span>Narberth, Wales</span><span>·</span>
+                    <span>Open to work</span><span>·</span>
+                    <span>Say hello</span><span>·</span>
+                    <span>Oliver Lebaigue</span><span>·</span>
+                    <span>Narberth, Wales</span><span>·</span>
+                </div>
+            </div>
+
+            <div class="footer-meta" data-reveal>
                 <p>© <span id="year">2026</span> Oliver Lebaigue</p>
                 <p class="footer-credits">
                     Typefaces: NDot57 &amp; NType82 by

@@ -262,6 +262,140 @@
                 }
             }
 
+            /* Motion: page transition, entrance cascade and quiet hover feedback. */
+            @view-transition {
+                navigation: auto;
+            }
+
+            ::view-transition-old(root) {
+                animation: cvPageOut 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+            }
+
+            ::view-transition-new(root) {
+                animation: cvPageIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+
+            @keyframes cvPageOut {
+                to {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+            }
+
+            @keyframes cvPageIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(16px);
+                }
+            }
+
+            @keyframes cvEnter {
+                from {
+                    opacity: 0;
+                    translate: 0 18px;
+                }
+            }
+
+            .actions,
+            header,
+            section {
+                animation: cvEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+
+            .actions {
+                animation-delay: 0.02s;
+            }
+
+            header {
+                animation-delay: 0.1s;
+            }
+
+            section:nth-of-type(1) {
+                animation-delay: 0.18s;
+            }
+
+            section:nth-of-type(2) {
+                animation-delay: 0.24s;
+            }
+
+            section:nth-of-type(3) {
+                animation-delay: 0.3s;
+            }
+
+            section:nth-of-type(4) {
+                animation-delay: 0.36s;
+            }
+
+            section:nth-of-type(5) {
+                animation-delay: 0.42s;
+            }
+
+            section:nth-of-type(6) {
+                animation-delay: 0.48s;
+            }
+
+            section:nth-of-type(7) {
+                animation-delay: 0.54s;
+            }
+
+            h3,
+            .contact a {
+                transition: color 0.25s ease;
+            }
+
+            .entry {
+                transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .entry:hover {
+                translate: 4px 0;
+            }
+
+            .entry:hover h3,
+            .contact a:hover {
+                color: var(--lime);
+            }
+
+            .tags li {
+                transition: border-color 0.25s ease, color 0.25s ease, translate 0.25s ease;
+            }
+
+            .tags li:hover {
+                translate: 0 -2px;
+                border-color: var(--lime);
+                color: var(--paper);
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .actions,
+                header,
+                section {
+                    animation: none;
+                }
+
+                .entry,
+                .tags li {
+                    transition: none;
+                }
+
+                .entry:hover,
+                .tags li:hover {
+                    translate: none;
+                }
+            }
+
+            @media print {
+                .actions,
+                header,
+                section {
+                    animation: none !important;
+                }
+
+                .entry:hover {
+                    translate: none;
+                }
+            }
+
             @media print {
                 @page {
                     size: A4;
@@ -501,10 +635,11 @@
                         <li>HTML</li>
                         <li>CSS</li>
                         <li>JavaScript</li>
-                        <li>Kotlin (basic)</li>
-                        <li>Java (basic)</li>
-                        <li>C</li>
-                        <li>x86 Assembly</li>
+                        <li>Kotlin</li>
+                        <li>Java</li>
+                        <li>Visual Basic (basic)</li>
+                        <li>C (basic)</li>
+                        <li>x86 Assembly (basic)</li>
                     </ul>
                     <ul class="tags" aria-label="Strengths and domains">
                         <li>Robotics</li>
@@ -533,7 +668,7 @@
                 </div>
             </section>
 
-            <p class="footnote">Oliver Lebaigue · Curriculum Vitae · 2026</p>
+            <p class="footnote">Oliver Lebaigue · 2026</p>
         </main>
     </body>
 </html>
