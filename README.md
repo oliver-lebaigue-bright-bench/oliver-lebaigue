@@ -8,7 +8,7 @@ Live at [oliver.glyphix.site](https://oliver.glyphix.site).
 
 - Editorial portfolio with About, Selected Work, Beyond the code, and Contact.
 - Live GitHub showcase that pulls recent public repositories from the GitHub API.
-- One-page CV at `cv.html`, plus a generated PDF at `assets/oliver-lebaigue-cv.pdf`.
+- CV at `cv.html`, plus a generated two-page PDF at `assets/oliver-lebaigue-cv.pdf`.
 - Installable PWA with a service worker, offline fallback, and a custom 404 page.
 - Scroll reveals, pointer interactions, and motion that respects `prefers-reduced-motion`.
 
