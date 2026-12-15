@@ -1,6 +1,6 @@
 // Oliver Lebaigue — offline support
 
-const CACHE_NAME = "oliver-v12";
+const CACHE_NAME = "oliver-v13";
 
 const CORE_ASSETS = [
     "./",

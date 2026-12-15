@@ -12,6 +12,15 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap" rel="stylesheet">
+        <script>
+            (() => {
+                try {
+                    const saved = localStorage.getItem("oliver-theme");
+                    const theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+                    if (theme === "light") document.documentElement.dataset.theme = "light";
+                } catch {}
+            })();
+        </script>
 
         <style>
             @font-face {
@@ -39,7 +48,19 @@
                 --line-soft: rgba(242, 240, 230, 0.06);
                 --lime: #c9ff4a;
                 --lime-hover: #d8ff78;
+                --lime-ink: #c9ff4a;
+                --lime-on: #090a09;
+                --btn-primary-bg: #c9ff4a;
+                --btn-primary-hover: #d8ff78;
+                --btn-primary-ink: #090a09;
                 --lime-faint: rgba(201, 255, 74, 0.06);
+                --lime-container: rgba(201, 255, 74, 0.16);
+                --lime-border: rgba(201, 255, 74, 0.55);
+                --dot-color: rgba(242, 240, 230, 0.085);
+                --top-glow: rgba(201, 255, 74, 0.055);
+                --sheet-bg: linear-gradient(180deg, rgba(21, 24, 21, 0.96), rgba(16, 18, 16, 0.98));
+                --sheet-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.85);
+                --chip-bg: rgba(242, 240, 230, 0.025);
                 --display: Ndot57, ui-monospace, "Courier New", monospace;
                 --body: NType82, "Helvetica Neue", Helvetica, Arial, sans-serif;
                 --ui: "Google Sans", NType82, system-ui, -apple-system, sans-serif;
@@ -47,6 +68,35 @@
                 --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
                 --md3-cookie-12: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23000' d='M50.0 4.0 C55.3 4.0 55.9 10.2 60.4 11.4 C64.8 12.6 68.4 7.5 73.0 10.2 C77.6 12.8 75.0 18.5 78.3 21.7 C81.5 25.0 87.2 22.4 89.8 27.0 C92.5 31.6 87.4 35.2 88.6 39.6 C89.8 44.1 96.0 44.7 96.0 50.0 C96.0 55.3 89.8 55.9 88.6 60.4 C87.4 64.8 92.5 68.4 89.8 73.0 C87.2 77.6 81.5 75.0 78.3 78.3 C75.0 81.5 77.6 87.2 73.0 89.8 C68.4 92.5 64.8 87.4 60.4 88.6 C55.9 89.8 55.3 96.0 50.0 96.0 C44.7 96.0 44.1 89.8 39.6 88.6 C35.2 87.4 31.6 92.5 27.0 89.8 C22.4 87.2 25.0 81.5 21.7 78.3 C18.5 75.0 12.8 77.6 10.2 73.0 C7.5 68.4 12.6 64.8 11.4 60.4 C10.2 55.9 4.0 55.3 4.0 50.0 C4.0 44.7 10.2 44.1 11.4 39.6 C12.6 35.2 7.5 31.6 10.2 27.0 C12.8 22.4 18.5 25.0 21.7 21.7 C25.0 18.5 22.4 12.8 27.0 10.2 C31.6 7.5 35.2 12.6 39.6 11.4 C44.1 10.2 44.7 4.0 50.0 4.0Z'/%3E%3C/svg%3E");
                 --md3-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23000' d='M50.0 3.0 C62.6 3.0 61.9 29.4 66.3 33.7 C70.6 38.1 97.0 37.4 97.0 50.0 C97.0 62.6 70.6 61.9 66.3 66.3 C61.9 70.6 62.6 97.0 50.0 97.0 C37.4 97.0 38.1 70.6 33.7 66.3 C29.4 61.9 3.0 62.6 3.0 50.0 C3.0 37.4 29.4 38.1 33.7 33.7 C38.1 29.4 37.4 3.0 50.0 3.0Z'/%3E%3C/svg%3E");
+            }
+
+            :root[data-theme="light"] {
+                color-scheme: light;
+                --ink: #f6f7f5;
+                --surface: #ffffff;
+                --surface-2: #eff1ed;
+                --paper: #111311;
+                --paper-dim: #454943;
+                --muted: #666c64;
+                --muted-soft: #8d938a;
+                --line: rgba(17, 19, 17, 0.1);
+                --line-strong: rgba(17, 19, 17, 0.22);
+                --line-soft: rgba(17, 19, 17, 0.06);
+                --lime: #c9ff4a;
+                --lime-hover: #bef73b;
+                --lime-ink: #1f6b24;
+                --lime-on: #111311;
+                --btn-primary-bg: #111311;
+                --btn-primary-hover: #242824;
+                --btn-primary-ink: #ffffff;
+                --lime-faint: #edf9cf;
+                --lime-container: #d8ff66;
+                --lime-border: rgba(17, 19, 17, 0.22);
+                --dot-color: rgba(17, 19, 17, 0.085);
+                --top-glow: rgba(17, 19, 17, 0.02);
+                --sheet-bg: #ffffff;
+                --sheet-shadow: 0 2px 6px rgba(17, 19, 17, 0.04), 0 26px 54px -32px rgba(17, 19, 17, 0.18);
+                --chip-bg: #f3f5f1;
             }
 
             *,
@@ -63,8 +113,8 @@
                 margin: 0;
                 background-color: var(--ink);
                 background-image:
-                    radial-gradient(820px 420px at 78% -8%, rgba(201, 255, 74, 0.055), transparent 62%),
-                    radial-gradient(rgba(242, 240, 230, 0.085) 1px, transparent 1px);
+                    radial-gradient(820px 420px at 78% -8%, var(--top-glow), transparent 62%),
+                    radial-gradient(var(--dot-color) 1px, transparent 1px);
                 background-size: auto, 28px 28px;
                 background-position: 0 0, 14px 14px;
                 color: var(--paper);
@@ -72,11 +122,12 @@
                 font-size: 15px;
                 line-height: 1.65;
                 -webkit-font-smoothing: antialiased;
+                transition: background-color 0.3s ease, color 0.3s ease;
             }
 
             ::selection {
                 background: var(--lime);
-                color: var(--ink);
+                color: var(--lime-on);
             }
 
             a {
@@ -84,7 +135,7 @@
             }
 
             :focus-visible {
-                outline: 2px solid var(--lime);
+                outline: 2px solid var(--lime-ink);
                 outline-offset: 3px;
                 border-radius: 4px;
             }
@@ -103,8 +154,62 @@
                 margin-bottom: 1.5rem;
             }
 
-            .actions a:last-child {
+            .actions-end {
+                display: flex;
+                align-items: center;
+                gap: 0.55rem;
                 margin-left: auto;
+            }
+
+            .theme-toggle {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 38px;
+                height: 38px;
+                padding: 0;
+                border: 1px solid var(--line);
+                border-radius: 999px;
+                background: var(--surface);
+                color: var(--paper);
+                cursor: pointer;
+                transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease,
+                    border-radius 0.35s var(--spring);
+            }
+
+            .theme-toggle:hover {
+                border-color: var(--lime-border);
+                border-radius: 12px;
+                background: var(--surface-2);
+                color: var(--lime-ink);
+            }
+
+            .theme-toggle svg {
+                position: absolute;
+                width: 16px;
+                height: 16px;
+                transition: transform 0.45s var(--spring), opacity 0.25s ease;
+            }
+
+            .theme-toggle .icon-sun {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+
+            .theme-toggle .icon-moon {
+                opacity: 0;
+                transform: rotate(-65deg) scale(0.5);
+            }
+
+            :root[data-theme="light"] .theme-toggle .icon-sun {
+                opacity: 0;
+                transform: rotate(65deg) scale(0.5);
+            }
+
+            :root[data-theme="light"] .theme-toggle .icon-moon {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
             }
 
             .button {
@@ -135,16 +240,16 @@
             }
 
             .button-primary {
-                border-color: var(--lime);
-                background: var(--lime);
-                color: var(--ink);
+                border-color: var(--btn-primary-bg);
+                background: var(--btn-primary-bg);
+                color: var(--btn-primary-ink);
                 font-weight: 600;
             }
 
             .button-primary:hover {
-                border-color: var(--lime-hover);
-                background: var(--lime-hover);
-                color: var(--ink);
+                border-color: var(--btn-primary-hover);
+                background: var(--btn-primary-hover);
+                color: var(--btn-primary-ink);
             }
 
             .icon {
@@ -168,8 +273,8 @@
                 padding: clamp(1.75rem, 5vw, 3.25rem);
                 border: 1px solid var(--line);
                 border-radius: 30px;
-                background: linear-gradient(180deg, rgba(21, 24, 21, 0.96), rgba(16, 18, 16, 0.98));
-                box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.85);
+                background: var(--sheet-bg);
+                box-shadow: var(--sheet-shadow);
             }
 
             .cv-sheet::before {
@@ -179,7 +284,7 @@
                 right: 1.65rem;
                 width: 34px;
                 height: 34px;
-                background: rgba(201, 255, 74, 0.16);
+                background: var(--lime-container);
                 -webkit-mask: var(--md3-cookie-12) center / contain no-repeat;
                 mask: var(--md3-cookie-12) center / contain no-repeat;
                 pointer-events: none;
@@ -202,7 +307,7 @@
 
             .role {
                 margin: 0.75rem 0 0;
-                color: var(--lime);
+                color: var(--lime-ink);
                 font-family: var(--ui);
                 font-size: 0.84rem;
                 font-weight: 500;
@@ -230,8 +335,8 @@
             }
 
             .contact a:hover {
-                color: var(--lime);
-                border-color: var(--lime);
+                color: var(--lime-ink);
+                border-color: var(--lime-ink);
             }
 
             section {
@@ -253,7 +358,7 @@
                 align-self: start;
                 gap: 0.5rem;
                 margin: 0.15rem 0 0;
-                color: var(--lime);
+                color: var(--lime-ink);
                 font-family: var(--ui);
                 font-size: 0.76rem;
                 font-weight: 600;
@@ -266,7 +371,7 @@
                 content: "";
                 width: 9px;
                 height: 9px;
-                background: var(--lime);
+                background: var(--lime-ink);
                 -webkit-mask: var(--md3-spark) center / contain no-repeat;
                 mask: var(--md3-spark) center / contain no-repeat;
                 flex-shrink: 0;
@@ -279,7 +384,7 @@
             }
 
             .entry:hover {
-                border-left-color: var(--lime);
+                border-left-color: var(--lime-ink);
             }
 
             .entry + .entry {
@@ -305,7 +410,7 @@
             }
 
             .entry:hover h3 {
-                color: var(--lime);
+                color: var(--lime-ink);
             }
 
             .entry-meta {
@@ -338,7 +443,7 @@
             }
 
             li::marker {
-                color: var(--lime);
+                color: var(--lime-ink);
             }
 
             .tags {
@@ -359,7 +464,7 @@
                 padding: 0.28rem 0.72rem;
                 border: 1px solid var(--line);
                 border-radius: 999px;
-                background: rgba(242, 240, 230, 0.025);
+                background: var(--chip-bg);
                 color: var(--paper-dim);
                 font-family: var(--ui);
                 font-size: 0.73rem;
@@ -371,7 +476,7 @@
             }
 
             .tags li:hover {
-                border-color: rgba(201, 255, 74, 0.55);
+                border-color: var(--lime-border);
                 border-radius: 9px;
                 background: var(--lime-faint);
                 color: var(--paper);
@@ -442,7 +547,7 @@
                     gap: 0.75rem;
                 }
 
-                .actions a:last-child {
+                .actions-end {
                     margin-left: 0;
                 }
             }
@@ -464,11 +569,14 @@
                     margin: 14mm;
                 }
 
+                html,
                 body {
-                    background: #fff;
+                    color-scheme: light !important;
+                    background: #fff !important;
+                    background-image: none !important;
                     color: #111;
-                    font-size: 9.5pt;
-                    line-height: 1.45;
+                    font-size: 9.2pt;
+                    line-height: 1.44;
                 }
 
                 .page {
@@ -492,24 +600,28 @@
                 }
 
                 header {
-                    padding-bottom: 4mm;
+                    padding-bottom: 3.5mm;
                     border-color: #d8d8d8;
                 }
 
                 .name {
-                    font-size: 26pt;
+                    font-size: 24pt;
                     color: #111;
                 }
 
                 .role {
-                    color: #4f6600;
-                    font-size: 8.5pt;
+                    margin-top: 2mm;
+                    color: #1f6b24;
+                    font-size: 8.2pt;
                 }
 
                 .contact {
+                    margin-top: 2.5mm;
+                    padding-top: 2mm;
                     border-color: #e6e6e6;
                     color: #444;
-                    font-size: 8pt;
+                    font-size: 7.8pt;
+                    gap: 1.5mm 4.5mm;
                 }
 
                 .contact a {
@@ -517,16 +629,29 @@
                 }
 
                 section {
-                    grid-template-columns: 36mm minmax(0, 1fr);
-                    gap: 0 6mm;
-                    padding: 4mm 0;
-                    border-color: #e2e2e2;
+                    grid-template-columns: 34mm minmax(0, 1fr);
+                    gap: 0 5.5mm;
+                    padding: 3.6mm 0;
+                    border-color: #e4e4e4;
+                }
+
+                section.summary,
+                section[aria-labelledby="projects-title"],
+                section[aria-labelledby="education-title"],
+                section[aria-labelledby="skills-title"],
+                section[aria-labelledby="achievements-title"] {
                     break-inside: avoid;
                 }
 
+                section[aria-labelledby="projects-title"] {
+                    break-before: page;
+                    padding-top: 0;
+                }
+
                 h2 {
-                    color: #4f6600;
-                    font-size: 7.5pt;
+                    color: #1f6b24;
+                    font-size: 7.2pt;
+                    break-after: avoid;
                 }
 
                 h2::before {
@@ -536,10 +661,15 @@
                 .entry {
                     padding-left: 0;
                     border-left: 0;
+                    break-inside: avoid;
+                }
+
+                .entry + .entry {
+                    margin-top: 3mm;
                 }
 
                 h3 {
-                    font-size: 9.5pt;
+                    font-size: 9.4pt;
                     color: #111;
                     font-weight: 600;
                 }
@@ -552,18 +682,42 @@
                 p,
                 ul {
                     color: #333;
-                    font-size: 9pt;
+                    font-size: 8.8pt;
+                    line-height: 1.42;
+                }
+
+                ul {
+                    margin-top: 1.2mm;
+                }
+
+                li + li {
+                    margin-top: 0.8mm;
+                }
+
+                li::marker {
+                    color: #1f6b24;
                 }
 
                 .summary p {
                     color: #222;
+                    font-size: 9pt;
+                    line-height: 1.45;
+                }
+
+                .tags {
+                    gap: 1.5mm;
+                }
+
+                .tags + .tags {
+                    margin-top: 2mm;
                 }
 
                 .tags li {
+                    padding: 0.8mm 2.2mm;
                     border-color: #ccc;
                     background: transparent;
                     color: #333;
-                    font-size: 6.5pt;
+                    font-size: 6.6pt;
                 }
 
                 a {
@@ -583,12 +737,23 @@
                     </svg>
                 </a>
                 <button class="button" type="button" onclick="window.print()">Print</button>
-                <a class="button" href="./">
-                    Back to site
-                    <svg class="icon icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true">
-                        <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" />
-                    </svg>
-                </a>
+                <div class="actions-end">
+                    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Toggle theme">
+                        <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="8" cy="8" r="3" />
+                            <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" />
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M13.2 9.8A5.4 5.4 0 0 1 6.2 2.8a5.4 5.4 0 1 0 7 7Z" />
+                        </svg>
+                    </button>
+                    <a class="button" href="./">
+                        Back to site
+                        <svg class="icon icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true">
+                            <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" />
+                        </svg>
+                    </a>
+                </div>
             </div>
 
             <div class="cv-sheet">
@@ -771,5 +936,46 @@
 
             <p class="footnote">Oliver Lebaigue · 2026</p>
         </main>
+        <script>
+            (() => {
+                const root = document.documentElement;
+                const toggle = document.querySelector("[data-theme-toggle]");
+                const meta = document.querySelector('meta[name="theme-color"]');
+                const key = "oliver-theme";
+
+                const apply = (theme) => {
+                    const isLight = theme === "light";
+                    if (isLight) root.dataset.theme = "light";
+                    else delete root.dataset.theme;
+                    if (meta) meta.setAttribute("content", isLight ? "#f4f2ea" : "#090a09");
+                    if (toggle) {
+                        toggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+                        toggle.setAttribute("aria-pressed", String(isLight));
+                    }
+                };
+
+                const saved = () => {
+                    try {
+                        const v = localStorage.getItem(key);
+                        return v === "light" || v === "dark" ? v : null;
+                    } catch {
+                        return null;
+                    }
+                };
+
+                const mq = window.matchMedia("(prefers-color-scheme: light)");
+                apply(saved() || (mq.matches ? "light" : "dark"));
+
+                if (toggle) {
+                    toggle.addEventListener("click", () => {
+                        const next = root.dataset.theme === "light" ? "dark" : "light";
+                        apply(next);
+                        try {
+                            localStorage.setItem(key, next);
+                        } catch {}
+                    });
+                }
+            })();
+        </script>
     </body>
 </html>

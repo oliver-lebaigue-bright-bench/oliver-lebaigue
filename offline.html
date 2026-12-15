@@ -13,6 +13,15 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="/style.css">
+        <script>
+            (() => {
+                try {
+                    const saved = localStorage.getItem("oliver-theme");
+                    const theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+                    if (theme === "light") document.documentElement.dataset.theme = "light";
+                } catch {}
+            })();
+        </script>
         <style>
             .offline-page {
                 display: grid;
@@ -28,7 +37,7 @@
                 border: 1px solid var(--line);
                 border-radius: var(--radius-lg);
                 background:
-                    radial-gradient(60% 80% at 90% 15%, rgba(201, 255, 74, 0.07), transparent 65%),
+                    radial-gradient(60% 80% at 90% 15%, var(--top-glow), transparent 65%),
                     linear-gradient(180deg, var(--surface-2), var(--surface));
                 overflow: hidden;
             }
@@ -40,7 +49,7 @@
                 right: 1.6rem;
                 width: 48px;
                 height: 48px;
-                background: rgba(201, 255, 74, 0.14);
+                background: var(--lime-container);
                 -webkit-mask: var(--md3-clover) center / contain no-repeat;
                 mask: var(--md3-clover) center / contain no-repeat;
                 pointer-events: none;

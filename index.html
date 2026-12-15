@@ -67,6 +67,15 @@
         <link rel="preload" href="assets/NType82-Regular.otf" as="font" type="font/otf" crossorigin>
 
         <link rel="stylesheet" href="style.css">
+        <script>
+            (() => {
+                try {
+                    const saved = localStorage.getItem("oliver-theme");
+                    const theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+                    if (theme === "light") document.documentElement.dataset.theme = "light";
+                } catch {}
+            })();
+        </script>
         <script src="script.js" defer></script>
     </head>
 
@@ -87,7 +96,7 @@
                 <a class="wordmark" href="#top">
                     <svg class="wordmark-mark" viewBox="0 0 64 64" aria-hidden="true">
                         <circle cx="32" cy="33" r="18" fill="none" stroke="currentColor" stroke-width="5.5" />
-                        <circle cx="49" cy="15" r="5.5" fill="#c9ff4a" />
+                        <circle class="wordmark-dot" cx="49" cy="15" r="5.5" fill="currentColor" />
                     </svg>
                     <span class="wordmark-text">Oliver Lebaigue</span>
                 </a>
@@ -100,6 +109,15 @@
                 </nav>
 
                 <div class="header-actions">
+                    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Toggle theme">
+                        <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="8" cy="8" r="3" />
+                            <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" />
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M13.2 9.8A5.4 5.4 0 0 1 6.2 2.8a5.4 5.4 0 1 0 7 7Z" />
+                        </svg>
+                    </button>
                     <a class="header-cta" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">
                         GitHub <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg>
                     </a>

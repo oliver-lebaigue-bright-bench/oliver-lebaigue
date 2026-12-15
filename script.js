@@ -118,11 +118,138 @@ if (progressBar) {
     updateProgress();
 }
 
-// Highlight the nav link for the section currently in view.
+// Theme toggle (Obsidian Dark / Warm Alabaster Light), synced with system preference & localStorage.
+const themeToggle = document.querySelector("[data-theme-toggle]");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+const THEME_STORAGE_KEY = "oliver-theme";
+
+const applyTheme = (theme) => {
+    const isLight = theme === "light";
+    if (isLight) {
+        root.dataset.theme = "light";
+    } else {
+        delete root.dataset.theme;
+    }
+
+    if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", isLight ? "#f6f7f5" : "#090a09");
+    }
+
+    if (themeToggle) {
+        themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+        themeToggle.setAttribute("aria-pressed", String(isLight));
+    }
+};
+
+const getSavedTheme = () => {
+    try {
+        const value = localStorage.getItem(THEME_STORAGE_KEY);
+        return value === "light" || value === "dark" ? value : null;
+    } catch {
+        return null;
+    }
+};
+
+const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: light)");
+applyTheme(getSavedTheme() || (colorSchemeQuery.matches ? "light" : "dark"));
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
+        applyTheme(nextTheme);
+        try {
+            localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        } catch {
+            // Storage may be unavailable in restricted contexts.
+        }
+    });
+}
+
+if ("addEventListener" in colorSchemeQuery) {
+    colorSchemeQuery.addEventListener("change", (event) => {
+        if (!getSavedTheme()) {
+            applyTheme(event.matches ? "light" : "dark");
+        }
+    });
+}
+
+// Highlight the nav link for the section currently in view + sliding MD3 Expressive indicator pill.
+const navContainer = document.querySelector(".nav");
 const navLinks = Array.from(document.querySelectorAll(".nav a"));
 const sectionTargets = navLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter((section) => section instanceof HTMLElement);
+
+let navIndicator = null;
+let currentActiveNavLink = null;
+let hoveredNavLink = null;
+
+const positionNavIndicator = (targetLink, isHover = false) => {
+    if (!navIndicator || !navContainer) return;
+
+    if (!targetLink) {
+        navIndicator.classList.remove("is-visible", "is-hovering");
+        return;
+    }
+
+    const navRect = navContainer.getBoundingClientRect();
+    const linkRect = targetLink.getBoundingClientRect();
+    if (navRect.width === 0 || linkRect.width === 0) return;
+
+    const offsetLeft = linkRect.left - navRect.left;
+    navIndicator.style.width = `${linkRect.width}px`;
+    navIndicator.style.transform = `translate3d(${offsetLeft}px, 0, 0)`;
+    navIndicator.classList.add("is-visible");
+    navIndicator.classList.toggle("is-hovering", isHover);
+};
+
+if (navContainer && navLinks.length > 0) {
+    navIndicator = document.createElement("span");
+    navIndicator.className = "nav-indicator";
+    navIndicator.setAttribute("aria-hidden", "true");
+    navContainer.prepend(navIndicator);
+    navContainer.classList.add("has-indicator");
+
+    navLinks.forEach((link) => {
+        link.addEventListener("pointerenter", () => {
+            hoveredNavLink = link;
+            positionNavIndicator(link, true);
+        });
+
+        link.addEventListener("focus", () => {
+            hoveredNavLink = link;
+            positionNavIndicator(link, true);
+        });
+
+        link.addEventListener("click", () => {
+            navLinks.forEach((item) => item.removeAttribute("aria-current"));
+            link.setAttribute("aria-current", "true");
+            currentActiveNavLink = link;
+            positionNavIndicator(link, false);
+        });
+    });
+
+    navContainer.addEventListener("pointerleave", () => {
+        hoveredNavLink = null;
+        positionNavIndicator(currentActiveNavLink, false);
+    });
+
+    navContainer.addEventListener("focusout", (event) => {
+        if (!navContainer.contains(event.relatedTarget)) {
+            hoveredNavLink = null;
+            positionNavIndicator(currentActiveNavLink, false);
+        }
+    });
+
+    const syncIndicator = () => {
+        positionNavIndicator(hoveredNavLink || currentActiveNavLink, Boolean(hoveredNavLink));
+    };
+
+    window.addEventListener("resize", syncIndicator, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncIndicator);
+    }
+}
 
 if ("IntersectionObserver" in window && sectionTargets.length > 0) {
     const spyObserver = new IntersectionObserver(
@@ -138,6 +265,10 @@ if ("IntersectionObserver" in window && sectionTargets.length > 0) {
 
                 if (activeLink) {
                     activeLink.setAttribute("aria-current", "true");
+                    currentActiveNavLink = activeLink;
+                    if (!hoveredNavLink) {
+                        requestAnimationFrame(() => positionNavIndicator(activeLink, false));
+                    }
                 }
             });
         },
@@ -145,6 +276,19 @@ if ("IntersectionObserver" in window && sectionTargets.length > 0) {
     );
 
     sectionTargets.forEach((section) => spyObserver.observe(section));
+
+    // Clear active pill when scrolled back up into the hero above the first section.
+    const checkTopHero = () => {
+        const firstSection = sectionTargets[0];
+        if (!firstSection) return;
+        if (firstSection.getBoundingClientRect().top > window.innerHeight * 0.58) {
+            navLinks.forEach((link) => link.removeAttribute("aria-current"));
+            currentActiveNavLink = null;
+            if (!hoveredNavLink) positionNavIndicator(null, false);
+        }
+    };
+
+    window.addEventListener("scroll", checkTopHero, { passive: true });
 }
 
 // Header scroll depth and mobile navigation drawer.
@@ -206,7 +350,7 @@ if (ghGrid) {
     const GH_CACHE_KEY = "oliver-gh-repos-v3";
     const GH_CACHE_TTL = 15 * 60 * 1000;
     const GH_LIMIT = 6;
-    const GH_EXCLUDE = new Set(["oliver-lebaigue-bright-bench", "oliver-lebaigue", "predator"]);
+    const GH_EXCLUDE = new Set(["oliver-lebaigue-bright-bench", "oliver-lebaigue", "predator", "steam-thingy"]);
 
     const isVisibleRepo = (repo) =>
         !repo.fork && !repo.archived && !GH_EXCLUDE.has(String(repo.name).toLowerCase());
