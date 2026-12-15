@@ -9,6 +9,9 @@
         <meta name="theme-color" content="#090a09">
         <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
         <link rel="icon" href="/favicon/favicon.ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="/style.css">
         <style>
             .error-page {
@@ -40,6 +43,19 @@
                 font-family: var(--display);
                 font-size: clamp(9rem, 26vw, 19rem);
                 line-height: 1;
+                pointer-events: none;
+            }
+
+            .error-shell::after {
+                content: "";
+                position: absolute;
+                top: 1.4rem;
+                right: 1.5rem;
+                width: 44px;
+                height: 44px;
+                background: rgba(201, 255, 74, 0.16);
+                -webkit-mask: var(--md3-cookie-8) center / contain no-repeat;
+                mask: var(--md3-cookie-8) center / contain no-repeat;
                 pointer-events: none;
             }
 
