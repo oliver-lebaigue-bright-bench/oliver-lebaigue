@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oliver.glyphix.site/sitemap.xml
+Sitemap: https://lebaigue.site/sitemap.xml

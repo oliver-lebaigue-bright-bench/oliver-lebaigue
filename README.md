@@ -2,7 +2,7 @@
 
 Personal website for Oliver Lebaigue — systems programmer and designer from Narberth, Wales.
 
-Live at [oliver.glyphix.site](https://oliver.glyphix.site).
+Live at [lebaigue.site](https://lebaigue.site).
 
 ## What's inside
 

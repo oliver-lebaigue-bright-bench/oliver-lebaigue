@@ -7,15 +7,15 @@
         <title>Oliver Lebaigue — Systems Programmer &amp; Designer</title>
         <meta name="description" content="Oliver Lebaigue is a systems programmer and designer from Narberth, Wales. Founder of Luminus Labs, building Glyphix, Flux-OS, and honest tools at the intersection of code and craft.">
         <meta name="author" content="Oliver Lebaigue">
-        <meta name="theme-color" content="#08090a">
-        <link rel="canonical" href="https://oliver.glyphix.site/">
+        <meta name="theme-color" content="#090a09">
+        <link rel="canonical" href="https://lebaigue.site/">
 
         <!-- Open Graph -->
         <meta property="og:type" content="website">
-        <meta property="og:url" content="https://oliver.glyphix.site/">
+        <meta property="og:url" content="https://lebaigue.site/">
         <meta property="og:title" content="Oliver Lebaigue — Systems Programmer &amp; Designer">
         <meta property="og:description" content="Systems programmer and designer from Wales. Founder of Luminus Labs, building Glyphix, Flux-OS, and honest tools at the intersection of code and craft.">
-        <meta property="og:image" content="https://oliver.glyphix.site/assets/oliver-og.jpg">
+        <meta property="og:image" content="https://lebaigue.site/assets/oliver-og.jpg">
         <meta property="og:image:type" content="image/jpeg">
         <meta property="og:image:width" content="880">
         <meta property="og:image:height" content="1100">
@@ -28,8 +28,8 @@
                 "@context": "https://schema.org",
                 "@type": "Person",
                 "name": "Oliver Lebaigue",
-                "url": "https://oliver.glyphix.site/",
-                "image": "https://oliver.glyphix.site/assets/oliver-og.jpg",
+                "url": "https://lebaigue.site/",
+                "image": "https://lebaigue.site/assets/oliver-og.jpg",
                 "jobTitle": "Systems programmer and designer",
                 "email": "oliverwhite2711@gmail.com",
                 "worksFor": {
@@ -68,25 +68,54 @@
     </head>
 
     <body>
-        <div class="load-bar" aria-hidden="true"><span></span></div>
+        <svg class="icon-sprite" hidden aria-hidden="true">
+            <symbol id="icon-arrow-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square">
+                <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" />
+            </symbol>
+            <symbol id="icon-arrows-x" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+                <path d="M2.5 8h11M5 5.5L2.5 8 5 10.5M11 5.5L13.5 8 11 10.5" />
+            </symbol>
+        </svg>
         <div class="scroll-progress" aria-hidden="true"><span></span></div>
         <a class="skip-link" href="#main">Skip to content</a>
 
         <header class="site-header">
-            <a class="wordmark" href="#top">
-                <span class="wordmark-text">Oliver Lebaigue</span>
-            </a>
+            <div class="header-inner">
+                <a class="wordmark" href="#top">
+                    <svg class="wordmark-mark" viewBox="0 0 64 64" aria-hidden="true">
+                        <circle cx="32" cy="33" r="18" fill="none" stroke="currentColor" stroke-width="5.5" />
+                        <circle cx="49" cy="15" r="5.5" fill="#c9ff4a" />
+                    </svg>
+                    <span class="wordmark-text">Oliver Lebaigue</span>
+                </a>
 
-            <nav class="nav" aria-label="Primary">
-                <a href="#about">About</a>
-                <a href="#work">Work</a>
-                <a href="#beyond">Beyond</a>
-                <a href="#contact">Contact</a>
+                <nav class="nav" aria-label="Primary">
+                    <a href="#about">About</a>
+                    <a href="#work">Work</a>
+                    <a href="#beyond">Beyond</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+
+                <div class="header-actions">
+                    <a class="header-cta" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">
+                        GitHub <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg>
+                    </a>
+                    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+                        <span class="nav-toggle-bars" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" hidden>
+                <a href="#about">About <span>01</span></a>
+                <a href="#work">Work <span>02</span></a>
+                <a href="#beyond">Beyond <span>03</span></a>
+                <a href="#contact">Contact <span>04</span></a>
+                <a href="cv.html">CV <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
             </nav>
-
-            <a class="header-cta" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">
-                GitHub <span aria-hidden="true">↗</span>
-            </a>
         </header>
 
         <main id="main">
@@ -109,9 +138,9 @@
 
                     <div class="hero-actions">
                         <a class="button button-primary" href="#work">See my work</a>
-                        <a class="button button-ghost" href="cv.html">CV <span aria-hidden="true">↗</span></a>
+                        <a class="button button-ghost" href="cv.html">CV <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
                         <a class="button button-ghost" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">
-                            GitHub <span aria-hidden="true">↗</span>
+                            GitHub <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg>
                         </a>
                     </div>
 
@@ -122,7 +151,7 @@
                     </ul>
                 </div>
 
-                <figure class="hero-portrait" data-parallax="0.06">
+                <figure class="hero-portrait">
                     <div class="portrait-frame">
                         <picture>
                             <source srcset="assets/oliver.webp" type="image/webp">
@@ -230,7 +259,7 @@
                 </div>
 
                 <div class="project-grid" data-stagger>
-                    <article class="project project-featured" data-tilt>
+                    <article class="project project-featured">
                         <div class="project-top">
                             <span class="project-num">01</span>
                             <span class="project-status">Live on Android</span>
@@ -265,13 +294,13 @@
                                 <li>MIT</li>
                             </ul>
                             <div class="project-links">
-                                <a class="project-link" href="https://glyphix.site/" target="_blank" rel="noopener noreferrer">glyphix.site <span aria-hidden="true">↗</span></a>
-                                <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench/glyphix" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                                <a class="project-link" href="https://glyphix.site/" target="_blank" rel="noopener noreferrer">glyphix.site <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
+                                <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench/glyphix" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
                             </div>
                         </div>
                     </article>
 
-                    <article class="project" data-tilt>
+                    <article class="project">
                         <div class="project-top">
                             <span class="project-num">02</span>
                             <span class="project-status">Luminus Labs</span>
@@ -286,11 +315,11 @@
                                 <li>x86 Assembly</li>
                                 <li>OS dev</li>
                             </ul>
-                            <a class="project-link" href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs <span aria-hidden="true">↗</span></a>
+                            <a class="project-link" href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
                         </div>
                     </article>
 
-                    <article class="project" data-tilt>
+                    <article class="project">
                         <div class="project-top">
                             <span class="project-num">03</span>
                             <span class="project-status">Team project</span>
@@ -305,11 +334,11 @@
                                 <li>Robotics</li>
                                 <li>FTC</li>
                             </ul>
-                            <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench/pedro-pathing--spaghetti-code" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench/pedro-pathing--spaghetti-code" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
                         </div>
                     </article>
 
-                    <article class="project" data-tilt>
+                    <article class="project">
                         <div class="project-top">
                             <span class="project-num">04</span>
                             <span class="project-status">Live</span>
@@ -326,13 +355,13 @@
                                 <li>Firebase</li>
                             </ul>
                             <div class="project-links">
-                                <a class="project-link" href="https://pet-paths.netlify.app/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
-                                <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench/pet-paths" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                                <a class="project-link" href="https://pet-paths.netlify.app/" target="_blank" rel="noopener noreferrer">Live site <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
+                                <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench/pet-paths" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
                             </div>
                         </div>
                     </article>
 
-                    <article class="project" data-tilt>
+                    <article class="project">
                         <div class="project-top">
                             <span class="project-num">05</span>
                             <span class="project-status">Live</span>
@@ -347,7 +376,7 @@
                                 <li>Design</li>
                                 <li>Tailwind</li>
                             </ul>
-                            <a class="project-link" href="https://happy-hands-hideaway.vercel.app/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                            <a class="project-link" href="https://happy-hands-hideaway.vercel.app/" target="_blank" rel="noopener noreferrer">Live site <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
                         </div>
                     </article>
                 </div>
@@ -357,7 +386,7 @@
                         <span class="work-more-label">Also in progress</span>
                         NextBeat — a social music platform built for moments, not algorithms, with a democratic queue where every guest adds one song.
                     </p>
-                    <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all repositories <span aria-hidden="true">↗</span></a>
+                    <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all repositories <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
                 </div>
 
                 <div class="gh-showcase" data-reveal>
@@ -366,7 +395,7 @@
                             <p class="gh-label"><span class="gh-pulse" aria-hidden="true"></span> Live from GitHub</p>
                             <h3 class="gh-title">Contribution activity</h3>
                         </div>
-                        <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">View GitHub profile <span aria-hidden="true">↗</span></a>
+                        <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">View GitHub profile <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
                     </div>
 
                     <figure class="gh-contributions">
@@ -385,21 +414,21 @@
                         <div class="gh-heatmap-scroll" data-gh-heatmap-scroll tabindex="0" role="region" aria-label="GitHub contributions for the last year. Scroll horizontally to explore all weeks.">
                             <svg class="gh-heatmap" data-gh-heatmap role="img" aria-label="GitHub contribution activity over the past year" viewBox="0 0 670 104"></svg>
                         </div>
-                        <p class="gh-swipe-hint" aria-hidden="true">Swipe to explore the full year ↔</p>
+                        <p class="gh-swipe-hint" aria-hidden="true">Swipe to explore the full year <svg class="icon" aria-hidden="true"><use href="#icon-arrows-x" /></svg></p>
                         <noscript>
-                            <p class="gh-status">Enable JavaScript to view the contribution graph, or <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">view it on GitHub <span aria-hidden="true">↗</span></a>.</p>
+                            <p class="gh-status">Enable JavaScript to view the contribution graph, or <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">view it on GitHub <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>.</p>
                         </noscript>
                     </figure>
 
                     <div class="gh-recent-head">
                         <h4 class="gh-title">Recently pushed</h4>
-                        <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">↗</span></a>
+                        <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
                     </div>
                     <div class="gh-grid" data-gh-grid></div>
                     <p class="gh-status" data-gh-status aria-live="polite">Fetching latest repositories…</p>
 
                     <noscript>
-                        <p class="gh-status">Live repository data needs JavaScript. <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench?tab=repositories" target="_blank" rel="noopener noreferrer">Browse on GitHub <span aria-hidden="true">↗</span></a></p>
+                        <p class="gh-status">Live repository data needs JavaScript. <a class="project-link" href="https://github.com/oliver-lebaigue-bright-bench?tab=repositories" target="_blank" rel="noopener noreferrer">Browse on GitHub <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a></p>
                     </noscript>
                 </div>
             </section>
@@ -413,7 +442,7 @@
                 </div>
 
                 <div class="beyond-grid" data-stagger>
-                    <article class="beyond-card" data-tilt>
+                    <article class="beyond-card">
                         <span class="beyond-num">01</span>
                         <h3>Photography</h3>
                         <p>
@@ -422,7 +451,7 @@
                         <p class="beyond-tag">Galleries · Events · Pembrokeshire</p>
                     </article>
 
-                    <article class="beyond-card" data-tilt>
+                    <article class="beyond-card">
                         <span class="beyond-num">02</span>
                         <h3>Young Scout Leader</h3>
                         <p>
@@ -431,7 +460,7 @@
                         <p class="beyond-tag">Mentoring · Leadership · Community</p>
                     </article>
 
-                    <article class="beyond-card" data-tilt>
+                    <article class="beyond-card">
                         <span class="beyond-num">03</span>
                         <h3>Community</h3>
                         <p>
@@ -458,13 +487,13 @@
                             oliverwhite2711@gmail.com
                         </a>
                         <a class="button button-ghost" href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">
-                            GitHub <span aria-hidden="true">↗</span>
+                            GitHub <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg>
                         </a>
                     </div>
                     <div class="contact-links" data-stagger>
-                        <a href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs <span aria-hidden="true">↗</span></a>
-                        <a href="https://glyphix.site/" target="_blank" rel="noopener noreferrer">Glyphix <span aria-hidden="true">↗</span></a>
-                        <a href="https://pet-paths.netlify.app/" target="_blank" rel="noopener noreferrer">Pet Paths <span aria-hidden="true">↗</span></a>
+                        <a href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
+                        <a href="https://glyphix.site/" target="_blank" rel="noopener noreferrer">Glyphix <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
+                        <a href="https://pet-paths.netlify.app/" target="_blank" rel="noopener noreferrer">Pet Paths <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
                     </div>
                 </div>
             </section>
@@ -482,9 +511,9 @@
                 <a href="#work">Work</a>
                 <a href="#beyond">Beyond</a>
                 <a href="#contact">Contact</a>
-                <a href="cv.html">CV ↗</a>
-                <a href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs ↗</a>
+                <a href="cv.html">CV <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
+                <a href="https://github.com/oliver-lebaigue-bright-bench" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
+                <a href="https://luminus-labs.netlify.app/" target="_blank" rel="noopener noreferrer">Luminus Labs <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-ne" /></svg></a>
             </nav>
 
             <div class="footer-marquee" aria-hidden="true">

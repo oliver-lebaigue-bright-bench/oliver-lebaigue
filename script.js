@@ -4,6 +4,7 @@ const root = document.documentElement;
 root.classList.add("js");
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // Fade the portrait in over its blurred placeholder once it has loaded.
 const portraitFrame = document.querySelector(".portrait-frame");
@@ -18,15 +19,6 @@ if (portraitFrame && portraitImage) {
         portraitImage.addEventListener("load", revealPortrait, { once: true });
         portraitImage.addEventListener("error", revealPortrait, { once: true });
     }
-}
-
-// Retire the first-load progress sweep after it has faded.
-const loadBar = document.querySelector(".load-bar");
-
-if (loadBar) {
-    loadBar.addEventListener("animationend", (event) => {
-        if (event.animationName === "loadBarFade") loadBar.remove();
-    });
 }
 
 // Split the hero name into individually animated letters.
@@ -53,7 +45,7 @@ const pageSections = document.querySelectorAll(".section");
 
 staggerGroups.forEach((group) => {
     Array.from(group.children).forEach((child, index) => {
-        child.style.transitionDelay = `${Math.min(index, 12) * 65}ms`;
+        child.style.transitionDelay = `${Math.min(index, 10) * 55}ms`;
     });
 });
 
@@ -69,11 +61,11 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
                 revealObserver.unobserve(entry.target);
             });
         },
-        { threshold: 0.1, rootMargin: "0px 0px -4% 0px" }
+        { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
     );
 
     revealItems.forEach((item, index) => {
-        item.style.transitionDelay = `${(index % 4) * 60}ms`;
+        item.style.transitionDelay = `${(index % 3) * 50}ms`;
         revealObserver.observe(item);
     });
 
@@ -85,12 +77,9 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
     pageSections.forEach((section) => section.classList.add("is-inview"));
 }
 
-// Soft spotlight that follows the pointer across project cards.
-const projectCards = document.querySelectorAll(".project");
-const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
+// Subtle pointer-tracked surface glow across project cards.
 if (canHover && !prefersReducedMotion) {
-    projectCards.forEach((card) => {
+    document.querySelectorAll(".project").forEach((card) => {
         card.addEventListener("pointermove", (event) => {
             const bounds = card.getBoundingClientRect();
             card.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
@@ -104,149 +93,7 @@ if (canHover && !prefersReducedMotion) {
     });
 }
 
-// Subtle 3D tilt for cards across the site.
-const tiltBound = new WeakSet();
-
-const bindTilt = (element) => {
-    if (tiltBound.has(element)) return;
-    tiltBound.add(element);
-
-    const maxTilt = 3.5;
-
-    element.addEventListener("pointerenter", () => {
-        element.classList.add("is-tilting");
-    });
-
-    element.addEventListener("pointermove", (event) => {
-        const bounds = element.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        element.style.setProperty("--tilt-x", `${(-y * maxTilt).toFixed(2)}deg`);
-        element.style.setProperty("--tilt-y", `${(x * maxTilt).toFixed(2)}deg`);
-    });
-
-    element.addEventListener("pointerleave", () => {
-        element.classList.remove("is-tilting");
-        element.style.removeProperty("--tilt-x");
-        element.style.removeProperty("--tilt-y");
-    });
-};
-
-if (canHover && !prefersReducedMotion) {
-    document.querySelectorAll("[data-tilt]").forEach(bindTilt);
-}
-
-// Magnetic buttons and a ripple on press.
-if (canHover && !prefersReducedMotion) {
-    document.querySelectorAll(".button, .header-cta").forEach((element) => {
-        const strength = 5;
-
-        element.addEventListener("pointermove", (event) => {
-            const bounds = element.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-            element.style.translate = `${(x * strength).toFixed(2)}px ${(y * strength).toFixed(2)}px`;
-        });
-
-        element.addEventListener("pointerleave", () => {
-            element.style.translate = "";
-        });
-    });
-}
-
-document.querySelectorAll(".button").forEach((button) => {
-    button.addEventListener("pointerdown", (event) => {
-        const bounds = button.getBoundingClientRect();
-        const size = Math.max(bounds.width, bounds.height);
-        const ripple = document.createElement("span");
-        ripple.className = "ripple";
-        ripple.style.setProperty("--ripple-size", `${size}px`);
-        ripple.style.left = `${event.clientX - bounds.left}px`;
-        ripple.style.top = `${event.clientY - bounds.top}px`;
-        button.append(ripple);
-        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
-    });
-});
-
-// Slow parallax on selected elements.
-const parallaxItems = Array.from(document.querySelectorAll("[data-parallax]"));
-
-if (!prefersReducedMotion && parallaxItems.length > 0) {
-    let parallaxQueued = false;
-
-    const updateParallax = () => {
-        const viewport = window.innerHeight;
-
-        parallaxItems.forEach((element) => {
-            const bounds = element.getBoundingClientRect();
-            if (bounds.bottom < -120 || bounds.top > viewport + 120) return;
-
-            const speed = Number.parseFloat(element.dataset.parallax) || 0.05;
-            const offset = (bounds.top + bounds.height / 2 - viewport / 2) * -speed;
-            element.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
-        });
-
-        parallaxQueued = false;
-    };
-
-    const queueParallax = () => {
-        if (parallaxQueued) return;
-        parallaxQueued = true;
-        requestAnimationFrame(updateParallax);
-    };
-
-    window.addEventListener("scroll", queueParallax, { passive: true });
-    window.addEventListener("resize", queueParallax, { passive: true });
-    updateParallax();
-}
-
-// A soft light that follows a fine pointer.
-if (canHover && !prefersReducedMotion) {
-    let cursorQueued = false;
-    let cursorX = 0;
-    let cursorY = 0;
-
-    const updateCursor = () => {
-        root.style.setProperty("--cursor-x", `${cursorX}px`);
-        root.style.setProperty("--cursor-y", `${cursorY}px`);
-        document.body.classList.add("has-pointer");
-        cursorQueued = false;
-    };
-
-    window.addEventListener(
-        "pointermove",
-        (event) => {
-            cursorX = event.clientX;
-            cursorY = event.clientY;
-            if (cursorQueued) return;
-            cursorQueued = true;
-            requestAnimationFrame(updateCursor);
-        },
-        { passive: true }
-    );
-}
-
-// Tilt the portrait toward the pointer.
-const portrait = document.querySelector(".hero-portrait");
-
-if (portrait && canHover && !prefersReducedMotion) {
-    const maxTilt = 7;
-
-    portrait.addEventListener("pointermove", (event) => {
-        const bounds = portrait.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        portrait.style.setProperty("--ry", `${(x * maxTilt).toFixed(2)}deg`);
-        portrait.style.setProperty("--rx", `${(-y * maxTilt).toFixed(2)}deg`);
-    });
-
-    portrait.addEventListener("pointerleave", () => {
-        portrait.style.removeProperty("--rx");
-        portrait.style.removeProperty("--ry");
-    });
-}
-
-// Show how far through the page the reader is.
+// Show scroll progress along the top edge.
 const progressBar = document.querySelector(".scroll-progress span");
 
 if (progressBar) {
@@ -283,9 +130,7 @@ if ("IntersectionObserver" in window && sectionTargets.length > 0) {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
 
-                navLinks.forEach((link) => {
-                    link.removeAttribute("aria-current");
-                });
+                navLinks.forEach((link) => link.removeAttribute("aria-current"));
 
                 const activeLink = navLinks.find(
                     (link) => link.getAttribute("href") === `#${entry.target.id}`
@@ -296,14 +141,16 @@ if ("IntersectionObserver" in window && sectionTargets.length > 0) {
                 }
             });
         },
-        { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+        { rootMargin: "-42% 0px -50% 0px", threshold: 0 }
     );
 
     sectionTargets.forEach((section) => spyObserver.observe(section));
 }
 
-// Add a little depth to the header once the page is scrolled.
+// Header scroll depth and mobile navigation drawer.
 const header = document.querySelector(".site-header");
+const navToggle = document.querySelector(".nav-toggle");
+const mobileDrawer = document.querySelector("#mobile-drawer");
 
 if (header) {
     const updateHeader = () => {
@@ -312,6 +159,42 @@ if (header) {
 
     window.addEventListener("scroll", updateHeader, { passive: true });
     updateHeader();
+}
+
+if (header && navToggle && mobileDrawer) {
+    const closeMenu = () => {
+        header.classList.remove("is-menu-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        mobileDrawer.hidden = true;
+    };
+
+    const toggleMenu = () => {
+        const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+        header.classList.toggle("is-menu-open", !isOpen);
+        navToggle.setAttribute("aria-expanded", String(!isOpen));
+        mobileDrawer.hidden = isOpen;
+    };
+
+    navToggle.addEventListener("click", toggleMenu);
+
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !mobileDrawer.hidden) {
+            closeMenu();
+            navToggle.focus();
+        }
+    });
+
+    const desktopMedia = window.matchMedia("(min-width: 761px)");
+    const handleViewport = (event) => {
+        if (event.matches) closeMenu();
+    };
+    if ("addEventListener" in desktopMedia) {
+        desktopMedia.addEventListener("change", handleViewport);
+    }
 }
 
 // Load a live snapshot of recent GitHub repositories.
@@ -351,17 +234,17 @@ if (ghGrid) {
     };
 
     const ghColors = {
-        C: "#555555",
+        C: "#7a7a7a",
         "C++": "#f34b7d",
         "C#": "#178600",
-        CSS: "#563d7c",
+        CSS: "#8b6fd6",
         HTML: "#e34c26",
-        Java: "#b07219",
+        Java: "#d18a28",
         JavaScript: "#f1e05a",
         Kotlin: "#a97bff",
-        Python: "#3572a5",
+        Python: "#4b8bbe",
         Shell: "#89e051",
-        TeX: "#3d6117",
+        TeX: "#5f8c26",
         TypeScript: "#3178c6",
     };
 
@@ -399,14 +282,35 @@ if (ghGrid) {
         return "just now";
     };
 
+    const createIcon = (pathData, className, filled = false) => {
+        const svgNs = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNs, "svg");
+        svg.setAttribute("class", className);
+        svg.setAttribute("viewBox", "0 0 16 16");
+        svg.setAttribute("aria-hidden", "true");
+        if (filled) {
+            svg.setAttribute("fill", "currentColor");
+        } else {
+            svg.setAttribute("fill", "none");
+            svg.setAttribute("stroke", "currentColor");
+            svg.setAttribute("stroke-width", "1.65");
+            svg.setAttribute("stroke-linecap", "square");
+        }
+        const path = document.createElementNS(svgNs, "path");
+        path.setAttribute("d", pathData);
+        svg.append(path);
+        return svg;
+    };
+
     const createRepoCard = (repo, index) => {
         const card = document.createElement("a");
         card.className = "gh-card";
         card.href = repo.html_url;
         card.target = "_blank";
         card.rel = "noopener noreferrer";
-        card.dataset.tilt = "";
         card.style.setProperty("--i", String(index));
+
+        card.append(createIcon("M4.5 11.5L11.5 4.5M5.5 4.5h6v6", "icon icon-arrow gh-card-arrow"));
 
         const title = document.createElement("h3");
         title.textContent = ghNames[repo.name] || repo.name.replace(/[-_]+/g, " ");
@@ -436,7 +340,15 @@ if (ghGrid) {
 
         if (repo.stargazers_count > 0) {
             const stars = document.createElement("span");
-            stars.textContent = `★ ${repo.stargazers_count}`;
+            stars.className = "gh-stars";
+            stars.append(
+                createIcon(
+                    "M8 2.2l1.75 3.55 3.92.57-2.84 2.76.67 3.9L8 11.14 4.5 12.98l.67-3.9L2.33 6.32l3.92-.57L8 2.2z",
+                    "icon",
+                    true
+                ),
+                document.createTextNode(String(repo.stargazers_count))
+            );
             meta.append(stars);
         }
 
@@ -473,7 +385,6 @@ if (ghGrid) {
     const renderRepos = (repos) => {
         const cards = repos.map(createRepoCard);
         ghGrid.replaceChildren(...cards);
-        if (canHover && !prefersReducedMotion) cards.forEach(bindTilt);
         setGhStatus(`Updated live from GitHub · ${repos.length} recent repositories`);
     };
 
@@ -485,10 +396,14 @@ if (ghGrid) {
         box.append(document.createTextNode("Live data is unavailable right now. "));
 
         const link = document.createElement("a");
+        link.className = "project-link";
         link.href = `https://github.com/${GH_USER}?tab=repositories`;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = "Browse repositories on GitHub ↗";
+        link.append(
+            document.createTextNode("Browse repositories on GitHub "),
+            createIcon("M4.5 11.5L11.5 4.5M5.5 4.5h6v6", "icon icon-arrow")
+        );
 
         box.append(link);
         ghGrid.append(box);
@@ -561,10 +476,11 @@ if (ghGrid) {
     loadRepos();
 }
 
-// Render a dark, theme-matched contribution heatmap.
+// Render a theme-matched contribution heatmap with custom hover tooltips.
 const ghHeatmap = document.querySelector("[data-gh-heatmap]");
 const ghHeatmapScroller = document.querySelector("[data-gh-heatmap-scroll]");
 const ghContributionTotal = document.querySelector("[data-gh-contrib-total]");
+const ghContributionsFigure = document.querySelector(".gh-contributions");
 
 if (ghHeatmap && ghContributionTotal) {
     const renderContributionFallback = () => {
@@ -572,6 +488,15 @@ if (ghHeatmap && ghContributionTotal) {
         ghContributionTotal.textContent = "Contribution activity is unavailable right now.";
         if (ghHeatmapScroller) ghHeatmapScroller.hidden = true;
     };
+
+    let tooltip = null;
+    if (ghContributionsFigure && canHover) {
+        tooltip = document.createElement("div");
+        tooltip.className = "gh-tooltip";
+        tooltip.setAttribute("role", "status");
+        tooltip.setAttribute("aria-hidden", "true");
+        ghContributionsFigure.append(tooltip);
+    }
 
     const loadContributions = async () => {
         const controller = new AbortController();
@@ -607,19 +532,27 @@ if (ghHeatmap && ghContributionTotal) {
                 const y = 16 + day * 12;
                 const level = Math.min(4, Math.max(0, Number(contribution.level) || 0));
 
-                if (date.getDate() <= 7 && date.toLocaleString(undefined, { month: "short" }) !== previousMonth) {
+                const monthShort = date.toLocaleString(undefined, { month: "short" });
+                if (date.getDate() <= 7 && monthShort !== previousMonth) {
                     const month = document.createElementNS(svgNamespace, "text");
                     month.setAttribute("class", "gh-month-label");
                     month.setAttribute("x", String(x));
                     month.setAttribute("y", "10");
-                    month.textContent = date.toLocaleString(undefined, { month: "short" });
+                    month.textContent = monthShort;
                     contributions.append(month);
-                    previousMonth = date.toLocaleString(undefined, { month: "short" });
+                    previousMonth = monthShort;
                 }
+
+                const label = `${contribution.count} contribution${contribution.count === 1 ? "" : "s"} · ${date.toLocaleDateString(undefined, {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                })}`;
 
                 const cell = document.createElementNS(svgNamespace, "rect");
                 cell.setAttribute("class", "gh-cell is-entering");
                 cell.setAttribute("data-level", String(level));
+                cell.setAttribute("data-label", label);
                 cell.setAttribute("x", String(x));
                 cell.setAttribute("y", String(y));
                 cell.setAttribute("width", "9");
@@ -628,7 +561,7 @@ if (ghHeatmap && ghContributionTotal) {
                 cell.style.setProperty("--week", String(week));
 
                 const title = document.createElementNS(svgNamespace, "title");
-                title.textContent = `${contribution.count} contribution${contribution.count === 1 ? "" : "s"} on ${date.toLocaleDateString()}`;
+                title.textContent = label;
                 cell.append(title);
                 contributions.append(cell);
             });
@@ -641,7 +574,30 @@ if (ghHeatmap && ghContributionTotal) {
             ghHeatmap.replaceChildren(contributions);
             ghContributionTotal.textContent = `${contributionCount.toLocaleString()} contributions in the last year`;
 
-            if (ghHeatmapScroller && window.matchMedia("(max-width: 520px)").matches) {
+            if (tooltip && ghContributionsFigure) {
+                ghHeatmap.addEventListener("pointerover", (event) => {
+                    const cell = event.target.closest(".gh-cell");
+                    if (!cell) return;
+                    const label = cell.getAttribute("data-label");
+                    if (!label) return;
+
+                    const figRect = ghContributionsFigure.getBoundingClientRect();
+                    const cellRect = cell.getBoundingClientRect();
+                    const left = cellRect.left - figRect.left + cellRect.width / 2;
+                    const top = cellRect.top - figRect.top - 8;
+
+                    tooltip.textContent = label;
+                    tooltip.style.left = `${Math.max(70, Math.min(figRect.width - 70, left))}px`;
+                    tooltip.style.top = `${top}px`;
+                    tooltip.classList.add("is-visible");
+                });
+
+                ghHeatmap.addEventListener("pointerleave", () => {
+                    tooltip.classList.remove("is-visible");
+                });
+            }
+
+            if (ghHeatmapScroller && window.matchMedia("(max-width: 540px)").matches) {
                 ghHeatmapScroller.scrollLeft = ghHeatmapScroller.scrollWidth;
             }
         } catch (error) {
